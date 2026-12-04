@@ -681,6 +681,7 @@ input, textarea { caret-color: var(--ink); }
 /* ---------- version de recette : bandeau permanent ---------- */
 .recband { position: relative; z-index: 70; padding: 6px 16px; background: var(--orange-soft); color: var(--ink); border-bottom: 2px dashed var(--orange); font-size: 13px; line-height: 1.35; text-align: center; }
 .recband strong { text-transform: uppercase; letter-spacing: .06em; font-size: 12px; }
+@media (max-width: 600px) { .recband { font-size: 12px; padding: 4px 12px; } .recband__more { display: none; } }
 
 /* ---------- brouillon : contexte d'origine ---------- */
 .drctx { margin: 8px 0 0; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-left: 3px solid var(--line); background: var(--surface); }
@@ -1457,7 +1458,9 @@ function openDrawer(kind) {
 }
 function closeDrawer(sync) {
   const d = $('#drawer'); if (!d || d.hidden) return; d.hidden = true; d.innerHTML = '';
-  if (sync) rerender(); const b = ui.drawerFrom; ui.drawerFrom = null; if (b && b.isConnected) try { b.focus(); } catch (e) { }
+  const b = ui.drawerFrom, a = b && b.getAttribute && b.getAttribute('data-action'); ui.drawerFrom = null; if (sync) rerender();
+  /* Le nouveau rendu remplace le bouton d'origine : on rend le focus à son équivalent (même action) pour ne pas le perdre sur la page. */
+  const t = b && b.isConnected ? b : a ? $('#wsbar [data-action="' + a + '"]') || $('[data-action="' + a + '"]') : null; if (t) try { t.focus(); } catch (e) { }
 }
 function renderShell(r) {
   const ch = r.ws ? chById(r.id) : null, dark = document.documentElement.dataset.theme === 'dark';
@@ -4042,7 +4045,7 @@ const normalize = s => { delete s.exportInfo; ['avisDec', 'recents', 'favoris'].
 /* ---------- initialisation ---------- */
 Object.assign(ACT, KACT); Object.assign(FORMS, KFORMS);
 /* Bandeau permanent de la version de recette (hors de l'en-tête re-rendu : il ne disparaît jamais). */
-if (RECETTE) document.body.insertAdjacentHTML('afterbegin', '<div class="recband" id="recband" role="note"><strong>Version de recette</strong> — données fictives uniquement. Stockage séparé : les données de la version en ligne ne sont ni lues ni modifiées.</div>');
+if (RECETTE) document.body.insertAdjacentHTML('afterbegin', '<div class="recband" id="recband" role="note"><strong>Version de recette</strong> — données fictives uniquement.<span class="recband__more"> Stockage séparé : les données de la version en ligne ne sont ni lues ni modifiées.</span></div>');
 state = normalize(load());
 recoverAnalyses();
 applyTheme();
