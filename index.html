@@ -694,6 +694,259 @@ input, textarea { caret-color: var(--ink); }
 @media (max-width: 480px) { .jform__grid { grid-template-columns: minmax(0, 1fr) !important; } }
 /* M2-10 : collection Méthodes, lien parmi les onglets de la Bibliothèque */
 .tabs a.tabs__t { display: inline-flex; align-items: center; text-decoration: none; font-size: inherit; }
+
+/* Mission 2.2, lot 0 : suggestion de changement de phase (jamais appliquée seule). */
+.phsug { border: 1px solid var(--rule); border-left: 3px solid var(--green); background: var(--surface); padding: 10px 14px; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; } .phsug p { margin: 0; } .phsug__a { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ============================================================
+   Mission 2.2 — lot 1 : socle visuel V3 (reference/Aplomb-Mission-2.2/02-design, arbitrages du 5 décembre 2026)
+   Rôles : marine = identité, navigation, actions principales ; orange #FF6900 = accent et sélection active ;
+   vert = progression et réussite ; orange d'alerte #A64B24 = vigilance ; violet = IA et second CDT, exclusivement.
+   Focus : marine en clair, bleu clair contrasté en sombre ; jamais violet.
+   ============================================================ */
+:root {
+  --paper: #F3F2ED; --surface: #FFFFFF; --sunken: #E7E8E2;
+  --ink: #0C2037; --ink-2: #3F4C5C; --ink-3: #646B73;
+  --rule: #D5D5CE; --rule-strong: #0C2037;
+  --navy: #0C2037; --on-navy: #FFFFFF; --navy-soft: #E3E8EF; --navy-bar: #0C2037; --on-bar: #D0D6DF;
+  --accent: #FF6900;
+  --focus: #0C2037;
+  --ctl: 36px; /* densité sélective : contrôles de bureau 32–36 px ; 44 px sur mobile (ci-dessous) */
+}
+html[data-theme="dark"] {
+  --paper: #0F1620; --surface: #17212E; --sunken: #0B111A;
+  --ink: #E8ECF1; --ink-2: #BCC5D0; --ink-3: #97A2AF;
+  --rule: #2A3646; --rule-strong: #E8ECF1;
+  --navy: #A9C4E6; --on-navy: #0C2037; --navy-soft: #1C2A3C; --navy-bar: #081322; --on-bar: #C3CCD8;
+  --accent: #FF8A3D;
+  --focus: #9EC3F0;
+}
+@media (max-width: 700px), (pointer: coarse) { :root { --ctl: 44px; } } /* cible tactile */
+
+/* Actions principales : marine. */
+.btn--primary { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+.btn--primary:hover { background: var(--navy); color: var(--on-navy); filter: brightness(1.15); }
+.btn { border-color: var(--ink-3); }
+.check input:checked + .check__box { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+.rad input:checked + .rad__b { background: radial-gradient(var(--navy) 0 45%, transparent 50%); border-color: var(--navy); }
+.range { accent-color: var(--navy); }
+/* Liens et survols : marine (le vert reste réservé à la progression). */
+a:hover, .linklike, .linklike:hover, .chhead__back, .hint--link, .site__nav a:hover, .sptabs a:hover, .subnav a:hover { color: var(--navy); }
+.arrow-link { border-bottom-color: var(--navy); } .resume__t a { text-decoration-color: var(--navy); }
+.searchbar:hover, .rubitem:hover { border-color: var(--navy); } .univ__i:hover { background: var(--navy-soft); }
+.input:focus-within, textarea:focus { border-color: var(--navy); }
+.tag { color: var(--ink-2); } .brand__dot { color: var(--accent); }
+/* Focus : une seule règle, 2 px, couleur --focus (marine / bleu clair). */
+:focus-visible, .input:focus-within, textarea:focus, .rubitem:focus-visible, .rad input:focus-visible + .rad__b { outline: 2px solid var(--focus); outline-offset: 2px; }
+.input:focus-within { outline-offset: 0; }
+/* Sélection active : soulignement orange. */
+.tabs__t[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tabs--nav .tabs__t[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.subnav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.sptabs a[aria-current="page"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.nav__i[aria-current="page"] { border-left-color: var(--accent); background: var(--navy-soft); }
+/* Second CDT : violet, exclusivement. */
+.btn--cdt { color: var(--violet); border-color: var(--violet); } .btn--cdt:hover, .btn--cdt[aria-current="page"] { background: var(--violet-soft); color: var(--violet); }
+
+/* En-tête global : bandeau marine (52 px), logo pour fond sombre dans les deux thèmes. */
+.site { background: var(--navy-bar); color: var(--on-bar); border-bottom: 0; }
+.site__top { padding-top: 6px; padding-bottom: 6px; min-height: 52px; gap: 8px 28px; }
+.site .brand__logo--l { display: none; }
+.site .brand__logo--d { display: block; height: 28px; }
+.site__nav a { color: var(--on-bar); min-height: 40px; }
+.site__nav a:hover { color: #FFFFFF; }
+.site__nav a[aria-current="page"] { color: #FFFFFF; font-weight: 700; border-bottom-color: var(--accent); }
+.site .icon-btn { color: var(--on-bar); } .site .icon-btn:hover { background: rgba(255, 255, 255, .1); color: #FFFFFF; }
+.site .net { color: #FFB27A; }
+.site :focus-visible { outline-color: #FFFFFF; }
+
+/* En-tête du chantier : code en données techniques, titre plus dense. */
+.chhead { padding-top: 16px; } .chhead__row { margin: 6px 0 14px; }
+.chhead__t { font-size: 30px; letter-spacing: -1px; }
+.rubhead h1 { font-size: 30px; letter-spacing: -1px; }
+@media (max-width: 700px) {
+  .site__top { padding: 4px 12px; gap: 0 12px; min-height: 0; }
+  .site .brand__logo--d { height: 24px; }
+  .site__nav a { min-height: 44px; }
+  .chhead { padding: 10px 12px 0; } .app--ws .page { padding-left: 12px; padding-right: 12px; }
+  .rubhead h1 { font-size: 24px; }
+  .chhead__t { font-size: 21px; letter-spacing: -.6px; } /* la règle de bureau ci-dessus ne doit pas écraser le titre mobile */
+  .btn--cdt { white-space: nowrap; }
+}
+/* 320 px : la frise des étapes et la ligne d'actions de l'en-tête ne débordent plus (libellés longs coupés à la syllabe). */
+@media (max-width: 380px) {
+  .stn__l { max-width: none; overflow-wrap: anywhere; hyphens: auto; font-size: 12.5px; }
+  .chhead__a { gap: 6px; } .chhead__a > * { padding-left: 6px; padding-right: 6px; } .chhead__a .btn, .chhead__phase { font-size: 13px; }
+  .site__nav ul { gap: 12px; flex-wrap: nowrap; } .site__nav a { font-size: 12.5px; white-space: nowrap; }
+}
+
+/* ============================================================
+   Mission 2.2 — lot 2 : navigation NAV-01 (sélecteur d'espace 154 px, menu ancré, onglets de rubriques, Visualisations)
+   ============================================================ */
+.chhead__phl { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.chhead__ph { font-size: 13px; color: var(--green); white-space: nowrap; }
+.chhead__phl .chhead__phase { min-height: 32px; font-size: 14px; }
+.chhead__row { align-items: flex-start; }
+.chhead__a .btn { min-height: 34px; padding: 0 12px; font-size: 14px; font-weight: 500; }
+.spnav { display: flex; align-items: flex-end; gap: 6px 22px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding-top: 8px; }
+.spsel { position: relative; flex: none; margin-bottom: 8px; }
+.spsel__b { width: 154px; min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; border: 1px solid var(--navy); border-radius: 2px; background: var(--navy); color: var(--on-navy); font: 500 15px var(--f-ui); cursor: pointer; }
+.spsel__b span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spsel__b[aria-expanded="true"] .ic { transform: rotate(180deg); }
+.spsel__m { position: absolute; z-index: 45; top: calc(100% + 4px); left: 0; width: 205px; margin: 0; padding: 4px 0; list-style: none; background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 8px 24px rgba(12, 32, 55, .14); }
+.spsel__m[hidden] { display: none; }
+.spsel__i { display: flex; align-items: center; min-height: 34px; padding: 0 14px; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; }
+.spsel__i:hover { background: var(--sunken); color: var(--ink); }
+.spsel__i[aria-current="page"] { font-weight: 700; border-left-color: var(--accent); }
+.spsel__i[aria-current="page"]::after { content: ' ✓'; white-space: pre; }
+.spsel__i:focus-visible { outline-offset: -2px; }
+.rubtabs { display: flex; align-items: flex-end; gap: 0 18px; min-width: 0; flex: 1; overflow-x: auto; scrollbar-width: thin; }
+.rubtabs a { display: inline-flex; align-items: center; min-height: 42px; white-space: nowrap; text-decoration: none; color: var(--ink-2); border-bottom: 2px solid transparent; font-size: 14px; }
+.rubtabs a:hover { color: var(--ink); }
+.rubtabs__t[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+.rubtabs__x { margin-left: auto; font-size: 13px !important; }
+.rubtabs__x[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.rubhead__a { display: flex; gap: 8px; flex-wrap: wrap; }
+.ouvmeth { margin-top: 28px; border-top: 1px solid var(--rule-strong); padding-top: 14px; }
+.ouvmeth__h { font-size: 21px; letter-spacing: -.4px; margin: 0 0 14px; }
+@media (max-width: 700px) {
+  .chhead__a .btn { min-height: 44px; }
+  .chhead__phl .chhead__phase { min-height: 44px; flex: 1; }
+  .spnav { flex-direction: column; align-items: stretch; gap: 0; padding-top: 10px; }
+  .spsel { margin-bottom: 6px; } .spsel__b { width: 100%; min-height: 44px; } .spsel__m { width: 100%; }
+  .spsel__i { min-height: 44px; }
+  .rubtabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; overflow: visible; }
+  .rubtabs a { justify-content: center; text-align: center; min-height: 44px; padding: 4px 2px; font-size: 12.5px; white-space: normal; line-height: 1.2; }
+  .rubtabs__x { margin-left: 0; grid-column: 1 / -1; justify-content: flex-end !important; }
+}
+@media (min-width: 701px) { .chhead__row { flex-wrap: nowrap; } .chhead__id { flex: 1 1 auto; } .chhead__a { flex: none; flex-wrap: nowrap; } }
+@media (max-width: 700px) { .chhead__a .btn__l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .chhead__a .btn--cdt { font-size: 18px; } }
+
+/* ============================================================
+   Mission 2.2 — lot 3 : recomposition (densité V3 : texte 14–15 px, titres 22–26 px, groupes repliables, lignes cliquables)
+   ============================================================ */
+.page-head { margin-bottom: 16px; } .page-head__no { font-size: 11px; margin-bottom: 4px; }
+.page-head h1 { font-size: 26px; letter-spacing: -.8px; line-height: 1.2; max-width: none; }
+.page-head__sub { font-size: 14px; max-width: 72ch; color: var(--ink-2); margin-top: 6px; }
+.page-head .pk-rule { display: none; }
+.rubhead { margin: 18px 0 14px; } .rubhead .eyebrow { margin: 0 0 2px; font-size: 10.5px; }
+.rubhead h1 { font-size: 22px; letter-spacing: -.5px; }
+.rubhead__a .btn--quiet, .rubhead--obj .btn--quiet { min-height: 30px; padding: 0 8px; font-size: 13px; color: var(--ink-2); }
+.page--site { padding-top: 20px; }
+/* groupes repliables (V3 .group) */
+details.grp { border-bottom: 1px solid var(--rule); }
+details.grp > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 0; font-size: 12px; font-weight: 650; letter-spacing: .06em; border-bottom: 0; margin: 0; }
+details.grp > summary::-webkit-details-marker { display: none; }
+details.grp > summary::before { content: '›'; font-size: 16px; line-height: 1; transition: transform .1s; display: inline-block; width: 12px; }
+details.grp[open] > summary::before { transform: rotate(90deg); }
+#ch-list .clist-sec + .clist-sec { margin-top: 0; }
+/* Mes chantiers : lignes compactes, cliquables */
+.crow--c { padding: 10px 0 10px 12px; gap: 4px 20px; grid-template-columns: 120px minmax(0, 1fr) auto; }
+.crow--c h3 { font-size: 15px; } .crow--c .crow__meta { font-size: 12.5px; margin-top: 2px; }
+.crow__go { font-size: 20px; color: var(--ink-3); text-decoration: none; padding: 0 6px; }
+.crow--c:hover { background: var(--surface); } .crow--c:hover .crow__go { color: var(--ink); }
+.reprise { margin: 0 0 16px; } .reprise__b { border: 1px solid var(--rule); border-top: 1px solid var(--rule); background: var(--surface); padding: 12px; }
+.reprise__ch strong { font-size: 16px; }
+.chfilt { margin: 0 0 8px; gap: 8px 14px; }
+@media (max-width: 700px) {
+  .page-head h1 { font-size: 22px; } .rubhead h1 { font-size: 20px; }
+  details.grp > summary { min-height: 44px; }
+  .crow--c { padding-left: 8px; } .crow--c .crow__a { justify-content: flex-start; }
+}
+.chip { border-radius: 2px; min-height: 32px; padding: 0 10px; font-size: 13px; }
+@media (max-width: 700px) { .chip { min-height: 44px; } .crow--c { grid-template-columns: minmax(0, 1fr) auto; } .crow--c .crow__id { grid-column: 1 / -1; } }
+/* APE-01 : indicateurs de la phase, saisie rapide compacte et extensible (48–64 px), boutons 40/60 sur mobile */
+.apkpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 24px; margin: 18px 0 16px; }
+.apkpi dt { font-size: 12px; color: var(--ink-3); } .apkpi dd { margin: 2px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -.5px; line-height: 1.2; }
+.apkpi dd .muted { font-size: 15px; font-weight: 500; letter-spacing: 0; }
+.aplayout { gap: 14px; } .aplayout .wstack { gap: 14px; } .aplayout .wpanel { padding: 14px; } .aplayout .wpanel h2 { font-size: 15px; letter-spacing: 0; margin-bottom: 8px; }
+.apb--new .compose__ta { min-height: 56px; max-height: 40vh; resize: vertical; field-sizing: content; font-size: 14px; }
+.apb--new .compose__b { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: nowrap; }
+.apb--new .compose__bb { display: contents; } .apb--new .compose__bb .hint { display: none; }
+.apb--new .btn--lg { min-height: 34px; font-size: 14px; padding: 0 12px; }
+.apb--new .compose__docs { margin: 6px 0; }
+.ap-tool { margin: 0; text-align: right; }
+@media (max-width: 700px) { .apb--new .compose__b > .compose__bb:first-child .btn { flex: 0 0 40%; } .apb--new .compose__b .btn { flex: 1 1 60%; min-height: 44px; } .apkpi { grid-template-columns: 1fr 1fr; } .apkpi dd { font-size: 19px; } }
+
+/* Mission 2.2 — lot 3 : PRE-01 sujets regroupés */
+.sjtools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sjtools .field--search { flex: 1 1 260px; margin: 0; }
+.sjtools__g select { min-height: var(--ctl); }
+details.sjg { border-bottom: 1px solid var(--rule); padding: 4px 0 6px; }
+details.sjg > summary { display: flex; gap: 10px; align-items: baseline; font-weight: 650; font-size: 12.5px; }
+.sjg__al { color: var(--orange); font-weight: 600; }
+details.sjg .sjl { margin: 0; padding: 0 0 0 12px; }
+details.sjg .sjl__i { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 8px 0; border: 0; }
+details.sjg .sjl__i h2 { font-size: 15px; margin: 0; }
+details.sjg .sjl__i h2 a { color: var(--ink); text-decoration: none; } details.sjg .sjl__i h2 a:hover { text-decoration: underline; }
+details.sjg .sjl__st { margin: 2px 0 0; font-size: 13px; }
+.sjl__n { margin: 2px 0 0; font-size: 12px; color: var(--ink-3); }
+@media (max-width: 700px) { .sjtools .field--search { flex-basis: 100%; } .sjtools__g, .sjtools__g select { flex: 1; } details.sjg .sjl__i { min-height: 44px; } }
+
+/* Mission 2.2 — lot 3 : en-tête de rubrique V3 (titre 20 px, aide en une ligne discrète) */
+.rubhead--v3 { margin: 16px 0 10px; }
+.rubhead--v3 h1 { font-size: 20px; letter-spacing: -.3px; }
+.rubhead--v3 .rubhead__row { align-items: center; }
+.page-head--ws { margin-bottom: 14px; gap: 8px; }
+.page-head--ws .page-head__sub { font-size: 13px; color: var(--ink-3); max-width: 80ch; }
+.page-head--ws .page-head__actions .btn { min-height: 34px; }
+@media (max-width: 700px) { .page-head--ws .page-head__actions .btn { min-height: 44px; } }
+
+/* Mission 2.2 — lot 3 : CDT-01 */
+.drawer__tools { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+.drawer__foot { margin: 12px 0 0; font-size: 13px; }
+.cdt-foot { margin: 22px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13px; }
+
+/* Mission 2.2 — lot 3 : BIB-01 vue « Toutes » */
+details.bibg { border-bottom: 1px solid var(--rule); padding: 4px 0 6px; }
+details.bibg > summary { font-weight: 650; font-size: 12.5px; }
+.bibl { list-style: none; margin: 0; padding: 0 0 0 12px; }
+.bibl__i { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--rule); }
+.bibl__i:last-child { border-bottom: 0; }
+.bibl__i h3 { font-size: 14.5px; margin: 0; font-weight: 600; }
+.bibl__i h3 a, .bibl__i .linklike { color: var(--ink); text-decoration: none; text-align: left; font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.bibl__i h3 a:hover, .bibl__i .linklike:hover { text-decoration: underline; }
+.bibl__i p { margin: 2px 0 0; font-size: 12.5px; }
+.bibg__nd { margin: 6px 0 4px 12px; font-size: 13px; }
+@media (max-width: 700px) { .bibl__i { min-height: 44px; } }
+
+/* Mission 2.2 — lot 4 : VIS-01 composant de graphique partagé */
+.vis { display: grid; gap: 16px; }
+.vc { margin: 0; background: var(--surface); border: 1px solid var(--rule); padding: 12px; }
+.vc__h { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.vc__ti { font-size: 14px; font-weight: 650; margin: 0; }
+.vc__svg { display: block; width: 100%; height: auto; }
+.vc__ax { stroke: var(--ink-3); stroke-width: 1; }
+.vc__grid { stroke: var(--rule); stroke-width: 1; }
+.vc__t { fill: var(--ink-3); font: 11px var(--f-mono, monospace); }
+.vc__t--l { fill: var(--ink); font: 12px var(--f-ui, sans-serif); }
+.vc__l { fill: none; stroke-width: 2.2; }
+.vc__l--real { stroke: var(--green); } .vc__d--real { fill: var(--green); }
+.vc__l--plan { stroke: var(--ink-3); stroke-dasharray: 5 4; } .vc__d--plan { fill: var(--ink-3); }
+.vc__svg * { vector-effect: non-scaling-stroke; }
+.vg__b { fill: var(--navy); opacity: .85; } .vg__f { fill: none; stroke: var(--orange); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.vc__lg { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; margin: 6px 0 0; padding: 0; font-size: 12.5px; }
+.vc__lg li { display: inline-flex; align-items: center; gap: 6px; }
+.vc__sw { width: 18px; height: 0; border-top: 2.5px solid var(--green); }
+.vc__sw--plan { border-top: 2.5px dashed var(--ink-3); } .vc__sw--bar { height: 10px; border: 0; background: var(--navy); } .vc__sw--fc { height: 10px; border: 1.5px dashed var(--orange); }
+.vc__src { margin: 6px 0 0; font-size: 11.5px; color: var(--ink-3); }
+.vc__data { margin-top: 6px; font-size: 13px; } .vc__tb { font-size: 12.5px; }
+.vc__note { margin: 0; font-size: 13px; }
+.vc--c { padding: 0; border: 0; }
+.vempty { border: 1px dashed var(--rule-strong, var(--rule)); padding: 16px; background: var(--surface); }
+.vempty__t { font-weight: 650; margin: 0 0 4px; }
+.vdiff .nd-tag { color: var(--ink-3); }
+.vrisk { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 16px; align-items: start; }
+.vrisk__ne { background: var(--surface); border: 1px solid var(--rule); padding: 12px; }
+.vc--big .vc { border: 0; padding: 0; }
+@media (max-width: 700px) { .vrisk { grid-template-columns: 1fr; } .vc__h .btn { min-height: 44px; } }
+dialog.dlg.dlg--wide { width: min(980px, calc(100vw - 24px)); max-width: none; }
+.sjstate input[type=text] { min-height: var(--ctl); border: 1px solid var(--ink-3); background: var(--surface); color: var(--ink); padding: 0 10px; font: inherit; border-radius: var(--r); width: 200px; max-width: 100%; }
+
+/* Mission 2.2 — lot 5 : D7 états de la Bibliothèque */
+.bibl__i { grid-template-columns: 1fr auto auto; }
+.bibl__et select { min-height: 30px; font-size: 12.5px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); padding: 0 6px; border-radius: var(--r); }
+@media (max-width: 700px) { .bibl__i { grid-template-columns: 1fr auto; } .bibl__et { grid-column: 1; } .bibl__et select { min-height: 44px; } }
 </style>
 </head>
 <body>
@@ -784,7 +1037,7 @@ let state, memOnly = false;
    saveFail : la dernière écriture a échoué (remis à zéro au début de chaque action utilisateur, voir 05-main). */
 let readOnly = null, saveFail = false;
 let dryRun = false; /* contrôle d'affichage en cours (renderCheck) : aucune écriture */
-const VERSION = 5; /* v4 : les décisions du registre historique ont pour source unique state.k.dec (arbitrage 3) ; v5 : état, blocage et clôture des sujets (M2-7, arbitrage A3) */
+const VERSION = 6; /* v4 : les décisions du registre historique ont pour source unique state.k.dec (arbitrage 3) ; v5 : état, blocage et clôture des sujets (M2-7, arbitrage A3) ; v6 : états de la Bibliothèque (Mission 2.2, D7) */
 /* v1 → v2 : un chantier portait une seule production ; il porte désormais des activités. */
 function migrate(s) {
   if (!s || !Array.isArray(s.chantiers)) return null;
@@ -802,7 +1055,7 @@ function migrate(s) {
     ['lineaire', 'unite', 'metrique', 'cadencePrev', 'effectifPrev', 'famille'].forEach(k => { delete ch[k]; });
   });
   if (s.draft) delete s.draft;
-  s.v = VERSION; ensureK(s); return migrateSujets(migrateDecisions(s));
+  s.v = VERSION; ensureK(s); return migrateBiblio(migrateSujets(migrateDecisions(s)));
 }
 /* v3 → v4 : chaque décision du registre historique rattachée à un dossier existant est copiée dans k.dec (même identifiant)
    puis marquée « migre » ; l'entrée d'origine est conservée telle quelle, sans être affichée. Idempotent. */
@@ -816,6 +1069,16 @@ function migrateDecisions(s) {
    Seuls les champs absents sont ajoutés : idempotent, aucun autre champ touché. La copie backup-v4 est faite par load() avant toute écriture. */
 function migrateSujets(s) {
   (s.k.suj || []).forEach(x => { if (!('etat' in x)) x.etat = null; if (!('bloquant' in x)) x.bloquant = null; if (!('closedAt' in x)) x.closedAt = null; });
+  return s;
+}
+/* v5 → v6 (Mission 2.2, D7) : état des éléments de la Bibliothèque (brouillon, retenue, à réexaminer, archivée).
+   Un élément validé (champ « validee » renseigné par la capitalisation) devient « retenue » ; sans validation connue, l'état reste null
+   (« Non renseigné ») : aucune donnée absente n'est renseignée artificiellement. Seul le champ absent est ajouté : idempotent.
+   La copie backup-v5 est faite par load() avant toute écriture. */
+const BIB_COLLS = ['ens', 'rend', 'refs', 'fiches', 'docs'];
+const BIB_ETAT = { brouillon: 'Brouillon', retenue: 'Retenue', a_reexaminer: 'À réexaminer', archivee: 'Archivée' };
+function migrateBiblio(s) {
+  if (s.biblio) BIB_COLLS.forEach(c => (s.biblio[c] || []).forEach(x => { if (x && typeof x === 'object' && !('etat' in x)) x.etat = x.validee ? 'retenue' : null; }));
   return s;
 }
 /* v2 → v3 (V1.1 « Connaître ») : ajout du dépôt de connaissance ; idempotent, ne touche à aucune collection existante. */
@@ -1220,11 +1483,12 @@ function addQuant(ch, lines, source, actId) {
 /* =====================================================================
    02 · interface : pictogrammes, provenance, composants, coque
    ===================================================================== */
-const ui = { tab: { chantier: 'lecture', prep: 'documents', biblio: 'ens' }, act: {}, editJ: null, tools: {}, fl: { reg: 'all', regAll: false, q: '', fam: 'all', bq: '', mq: '' }, scen: null, toastFn: null };
+const ui = { tab: { chantier: 'lecture', prep: 'documents', biblio: 'all' }, act: {}, editJ: null, tools: {}, fl: { reg: 'all', regAll: false, q: '', fam: 'all', bq: '', mq: '' }, scen: null, toastFn: null };
 
 const IC = {
   home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
   site: '<path d="M3 18h18"/><path d="M3 18V9M9 18V5M15 18v-7M21 18V8"/>',
+  vis: '<rect x="3" y="4" width="18" height="16"/><path d="M7 16v-4M12 16V8M17 16v-6"/>',
   journal: '<rect x="5" y="3" width="14" height="18"/><path d="M9 8h6M9 12h6M9 16h3"/>',
   atelier: '<rect x="2" y="8" width="20" height="8"/><path d="M6 8v4M10 8v3M14 8v4M18 8v3"/>',
   prep: '<path d="M5 3h14v18H5z"/><path d="M8 8l2 2 3-3M8 15h8"/>',
@@ -1263,6 +1527,8 @@ const calcMark = '<span class="calc-mark" title="Valeur calculée par le code">�
 /* Dans un espace de chantier (M2-3), l'en-tête de rubrique est posé par le rendu (repère, titre, retour) : ui.ph = 'rub' n'affiche
    que le texte d'introduction et les actions de l'écran ; ui.ph = 'obj' garde le titre de l'objet (seul h1) sans repère redondant. */
 const pageHead = (no, title, sub, actions) => ui.ph === 'rub' ? (sub || actions ? '<header class="page-head page-head--ws">' + (actions ? '<div class="page-head__actions">' + actions + '</div>' : '') + (sub ? '<p class="page-head__sub">' + sub + '</p>' : '') + '</header>' : '') : ui.ph === 'obj' ? '<header class="page-head"><div class="page-head__row"><h1>' + title + '</h1>' + (actions ? '<div class="page-head__actions">' + actions + '</div>' : '') + '</div>' + (sub ? '<p class="page-head__sub">' + sub + '</p>' : '') + '</header>' : pageHeadFull(no, title, sub, actions);
+/* Mission 2.2 (lot 3) : groupes repliables dont l'état ouvert / replié est mémorisé pour la session (préférence d'interface, rien n'est écrit). */
+const grpOpen = (k, def) => { const v = (ui.grp || {})[k]; return (v == null ? def : v) ? ' open' : ''; };
 const pageHeadFull = (no, title, sub, actions) => '<header class="page-head"><div class="page-head__no mono">' + no + '</div><div class="page-head__row"><h1>' + title + '</h1>' + (actions ? '<div class="page-head__actions">' + actions + '</div>' : '') + '</div>' + (sub ? '<p class="page-head__sub">' + sub + '</p>' : '') + '<div class="pk-rule" aria-hidden="true"></div></header>';
 const btn = (label, action, o = {}) => '<button type="button" class="btn ' + (o.cls || '') + '" data-action="' + action + '"' + (o.data ? ' ' + o.data : '') + '>' + (o.icon ? ic(o.icon, 18) : '') + '<span>' + label + '</span></button>';
 const linkBtn = (label, href, o = {}) => '<a class="btn ' + (o.cls || '') + '" href="' + href + '">' + (o.icon ? ic(o.icon, 18) : '') + '<span>' + label + '</span></a>';
@@ -1388,16 +1654,15 @@ const SPACES = [
   { k: 'dossier', l: 'Dossier', rep: ['Repère', 'La connaissance du chantier et ses sources : ce qui est su, d’où cela vient, ce qui a été décidé.'], rub: [
     { k: 'marche', l: 'Marché', d: 'Identité du dossier, maître d’ouvrage, lieu et phase', ws: 'infos' },
     { k: 'documents', l: 'Documents', d: 'Pièces et références : fichier, lecture et analyse distincts', ws: 'documents' },
-    { k: 'ouvrage', l: 'Ouvrage et installations', d: 'Géométrie, accès et emprises', nd: 'Le modèle ne décrit pas encore l’ouvrage. Ce qui en est connu se transmet et se retrouve dans Connaissances, avec sa source.', see: ['Connaissances', 'dossier/connaissances'] },
+    { k: 'ouvrage', l: 'Ouvrage et installations', d: 'Géométrie, accès et emprises ; méthodes et contraintes du site', ws: 'ouvrage', prep: 'methode' },
     { k: 'connaissances', l: 'Connaissances', d: 'Transmissions, sources et faits', ws: 'connaissance' },
     { k: 'registre', l: 'Décisions', d: 'Arbitrages, ordres de service et justifications', ws: 'registre', reg: 'all' }] },
   { k: 'preparation', l: 'Préparation', rep: ['Repère', 'Préparer, c’est faire avancer des sujets de travail : actions, risques, inconnues et hypothèses s’y rattachent.'], rub: [
-    { k: 'sujets', l: 'Sujets de travail', d: 'Les questions à instruire avant d’engager les travaux', ws: 'sujets' },
+    { k: 'sujets', l: 'Sujets', d: 'Les questions à instruire avant d’engager les travaux', ws: 'sujets' },
     { k: 'actions', l: 'Actions', d: 'Toutes les actions, leurs échéances et dépendances', ws: 'actions' },
     { k: 'risques', l: 'Risques', d: 'Tous les risques, évalués ou à évaluer', ws: 'risques' },
     { k: 'inconnues', l: 'Inconnues', d: 'Ce qui reste à établir, tous sujets confondus', ws: 'kreg', kreg: 'inc' },
-    { k: 'hypotheses', l: 'Hypothèses', d: 'Ce qui est supposé, à confirmer ou écarter', ws: 'kreg', kreg: 'hyp' },
-    { k: 'methodes', l: 'Méthodes et contraintes', d: 'Modes opératoires retenus et contraintes du site', ws: 'preparation', prep: 'methode' }] },
+    { k: 'hypotheses', l: 'Hypothèses', d: 'Ce qui est supposé, à confirmer ou écarter', ws: 'kreg', kreg: 'hyp' }] },
   { k: 'previsionnel', l: 'Prévisionnel', fut: 'À venir : budget complet, références figées et planning chemin de fer.', rub: [
     { k: 'prestations', l: 'Prestations et quantitatifs', d: 'Activités, unités et quantités', ws: 'activites' },
     { k: 'moyens', l: 'Moyens et rendements', d: 'Équipes, matériel et cadences', ws: 'preparation', prep: 'moyens' },
@@ -1405,24 +1670,33 @@ const SPACES = [
     { k: 'budget', l: 'Budget', d: 'Déboursés et prévision', nd: 'Le budget prévisionnel n’est pas modélisé. Le sous-détail de prix de l’Atelier technique reste disponible comme calcul.', see: ['Atelier technique', '#/atelier'] },
     { k: 'quantitatifs', l: 'Approvisionnements', d: 'Quantitatifs et besoins prévus', ws: 'preparation', prep: 'quant' },
     { k: 'scenarios', l: 'Scénarios et versions', d: 'Variantes de cadence, projetées sans être enregistrées', ws: 'apercu', tab: 'scenarios' },
-    { k: 'calculs', l: 'Calculs rattachés', d: 'Calculs de l’Atelier liés au dossier', ws: 'calculs' }] },
+    { k: 'calculs', l: 'Calculs liés', d: 'Calculs de l’Atelier liés au dossier', ws: 'calculs', x: 1 }] },
   { k: 'execution', l: 'Exécution', fut: 'À venir : production détaillée, dépenses et approvisionnements réels.', rub: [
-    { k: 'journal', l: 'Journal de chantier', d: 'Renseigner une journée', ws: 'journal' },
-    { k: 'production', l: 'Production', d: 'Quantités réalisées par poste', nd: 'Les quantités réalisées se saisissent par activité dans le Journal de chantier ; il n’existe pas de suivi de production détaillé.', see: ['Journal de chantier', 'execution/journal'] },
+    { k: 'journal', l: 'Journal', d: 'Renseigner une journée', ws: 'journal' },
+    { k: 'production', l: 'Production', d: 'Réalisé et prévu cumulés par activité (graphique partagé avec Visualisations)', ws: 'prodexe' }, /* lot 4 : graphique intégré sur les données du Journal */
     { k: 'depenses', l: 'Dépenses', d: 'Coûts constatés', nd: 'Les dépenses réelles ne sont pas suivies.' },
     { k: 'appros', l: 'Approvisionnements', d: 'Livraisons et stocks', nd: 'Les livraisons et les stocks réels ne sont pas suivis.' },
-    { k: 'aleas', l: 'Aléas et événements', d: 'Aléas, interruptions et faits générateurs', ws: 'registre', reg: 'alea' },
-    { k: 'pilotage', l: 'Pilotage des écarts', d: 'Prévu et réalisé en cours, causes, projection', ws: 'apercu', tab: 'lecture' }] },
+    { k: 'aleas', l: 'Aléas', d: 'Aléas, interruptions et faits générateurs', ws: 'registre', reg: 'alea' },
+    { k: 'pilotage', l: 'Écarts', d: 'Pilotage des écarts en cours : prévu et réalisé, causes, projection', ws: 'apercu', tab: 'lecture' }] },
   { k: 'bilan', l: 'Bilan', rep: ['Repère', 'Comparer et apprendre à chaque phase.'], fut: 'À venir : analyse approfondie des écarts et export de synthèse.', rub: [
-    { k: 'prevu-realise', l: 'Prévu / réalisé', d: 'Comparer les résultats par activité ; bilan de clôture', ws: 'bilanpr' },
-    { k: 'ecarts', l: 'Analyse des écarts', d: 'Causes et incertitudes', nd: 'L’analyse des écarts n’est pas développée. Les heures perdues par cause se lisent dans Exécution › Pilotage des écarts.', see: ['Pilotage des écarts', 'execution/pilotage'] },
-    { k: 'decisions', l: 'Retour sur les décisions', d: 'Résultat attendu et résultat constaté', ws: 'registre', reg: 'decision' },
-    { k: 'rex', l: 'Retours d’expérience', d: 'Enseignements et rendements validés vers la Bibliothèque', ws: 'rex' },
-    { k: 'historique', l: 'Synthèse de chantier', d: 'Chronologie des journées, décisions et calculs', ws: 'apercu', tab: 'historique' }] }
+    { k: 'prevu-realise', l: 'Prévu / Réalisé', d: 'Comparer les résultats par activité ; bilan de clôture', ws: 'bilanpr' },
+    { k: 'ecarts', l: 'Écarts', d: 'Analyse des causes et incertitudes', nd: 'L’analyse des écarts n’est pas développée. Les heures perdues par cause se lisent dans Exécution › Écarts.', see: ['Exécution › Écarts', 'execution/pilotage'] },
+    { k: 'decisions', l: 'Décisions', d: 'Retour sur les décisions ; historique des modifications', ws: 'decisions', reg: 'decision' },
+    { k: 'rex', l: 'Retours d’expérience', t: 'REX', d: 'Enseignements et rendements validés vers la Bibliothèque', ws: 'rex' },
+    { k: 'synthese', l: 'Synthèse', d: 'Synthèse de chantier et export', nd: 'La synthèse de chantier et son export ne sont pas développés. La chronologie des journées, décisions et calculs se lit dans Bilan › Décisions.', see: ['Bilan › Décisions', 'bilan/decisions'] }] },
+  /* Mission 2.2 (V3, NAV-01) : 7ᵉ entrée du sélecteur, aussi ouverte par le raccourci de l'en-tête ; calques construits sur les données existantes. */
+  { k: 'visualisations', l: 'Visualisations', vis: 1, rep: ['Repère', 'Des vues graphiques construites sur les données déjà saisies, jamais sur des valeurs supposées.'], rub: [
+    { k: 'ouvrage', l: 'Ouvrage', d: 'Repères, désordres, accès et emprises', ws: 'vis', vis: 'ouvrage' },
+    { k: 'planning', l: 'Planning', d: 'Tâches et dates du planning', ws: 'vis', vis: 'planning' },
+    { k: 'production', l: 'Production', d: 'Réalisé et prévu cumulés, par activité', ws: 'vis', vis: 'production' },
+    { k: 'finances', l: 'Finances', d: 'Budget et dépenses', ws: 'vis', vis: 'finances' },
+    { k: 'risques', l: 'Risques', d: 'Matrice gravité × probabilité', ws: 'vis', vis: 'risques' }] }
 ];
+/* C3 (Mission 2.2) : rubriques absentes de la V3, déplacées sans perte ; anciennes adresses redirigées. */
+const MOVED_RUB = { 'preparation/methodes': 'dossier/ouvrage', 'bilan/historique': 'bilan/decisions' };
 /* Ancien écran (clé WS) → espace/rubrique. Sert aux liens internes et à la redirection des anciennes adresses. */
 const LEG_RUB = { aujourdhui: 'apercu', apercu: 'execution/pilotage', infos: 'dossier/marche', connaissance: 'dossier/connaissances', registre: 'dossier/registre', sujets: 'preparation/sujets', actions: 'preparation/actions', risques: 'preparation/risques', activites: 'previsionnel/prestations', planning: 'previsionnel/planning', calculs: 'previsionnel/calculs', journal: 'execution/journal', preparation: 'preparation', cdt: 'cdt' };
-const PREP_RUB = { documents: 'dossier/documents', methode: 'preparation/methodes', quant: 'previsionnel/quantitatifs', moyens: 'previsionnel/moyens', risques: 'preparation/risques' };
+const PREP_RUB = { documents: 'dossier/documents', methode: 'dossier/ouvrage', quant: 'previsionnel/quantitatifs', moyens: 'previsionnel/moyens', risques: 'preparation/risques' };
 const WS_CONN = [['aujourdhui', 'Aujourd’hui', 'home'], ['connaissance', 'Connaissance', 'biblio'], ['sujets', 'Sujets', 'link'], ['actions', 'Actions', 'check'], ['risques', 'Risques', 'alert'], ['cdt', 'Second CDT', 'spark']];
 const WS_PROD = [['apercu', 'Aperçu', 'site'], ['activites', 'Activités', 'activite'], ['journal', 'Journal', 'journal'], ['planning', 'Planning', 'planning'], ['preparation', 'Préparation', 'prep'], ['registre', 'Registre', 'registre'], ['calculs', 'Calculs rattachés', 'atelier'], ['infos', 'Informations', 'edit']];
 const WS_NAV = WS_CONN.concat(WS_PROD);
@@ -1448,8 +1722,9 @@ function openDrawer(kind) {
   const ch = active(), d = $('#drawer'); if (!ch || !d) return;
   const ctx = ctxLabel(), mode = iaMode(), head = (t, sub) => '<div class="drawer__h"><div><p class="eyebrow mono">' + sub + '</p><h2 id="drw-t" tabindex="-1">' + t + '</h2></div><button type="button" class="icon-btn" data-action="drawer-close" aria-label="Fermer le panneau">' + ic('x', 22) + '</button></div><p class="drawer__ctx mono">' + esc(ch.code) + (ctx ? ' / ' + esc(ctx) : '') + '</p>';
   if (kind === 'cdt') {
-    const pend = nbPend(ch.id), L = [['Analyses', '', 'Résultats des analyses de transmissions, avec leurs sources'], ['À arbitrer', '/arbitrage', pend ? pend + ' proposition' + (pend > 1 ? 's' : '') + ' en attente : aucune n’a d’effet avant « Retenir »' : 'Aucune proposition en attente'], ['Séances', '/seances', 'Séances de travail à votre demande'], ['Revue', '/revue', 'Dernière revue du dossier, jamais lancée automatiquement'], ['Configuration', '/config', 'Mode du second CDT']];
-    d.className = 'drawer drawer--ia'; d.innerHTML = head('Second CDT.', '✧ ' + (mode === 'sim' ? 'Simulation — règles locales' : mode === 'off' ? 'Désactivé' : esc(iaLabel()))) + '<nav class="rublist" aria-label="Second CDT">' + L.map(x => '<a class="rubitem" href="#/c/' + ch.id + '/cdt' + x[1] + '"><span class="rubitem__t"><strong>' + x[0] + '</strong><span class="rubitem__c" aria-hidden="true">›</span></span><small>' + x[2] + '</small></a>').join('') + '</nav>';
+    /* Mission 2.2 (CDT-01, C7) : quatre rubriques V3 sur les écrans existants — Revue, Échanges (séances), Propositions (à arbitrer), Historique (analyses) ; Configuration en pied. */
+    const pend = nbPend(ch.id), rv = lastRevue(ch.id), age = rv ? revueAge(rv, ch.id) : 0, L = [['Revue', '/revue', rv ? 'Dernière revue : ' + fmtDT(rv.createdAt) + (age ? ' · ' + age + ' modification' + (age > 1 ? 's' : '') + ' du dossier depuis' : '') : 'Aucune revue. Elle n’est jamais lancée automatiquement'], ['Échanges', '/seances', 'Séances de travail, à votre demande'], ['Propositions', '/arbitrage', pend ? pend + ' proposition' + (pend > 1 ? 's' : '') + ' en attente : aucune n’a d’effet avant « Retenir »' : 'Aucune proposition en attente'], ['Historique', '', 'Analyses des transmissions, avec leurs sources']];
+    d.className = 'drawer drawer--ia'; d.innerHTML = head('Second CDT.', '✧ ' + (mode === 'sim' ? 'Simulation — règles locales' : mode === 'off' ? 'Désactivé' : esc(iaLabel()))) + '<p class="drawer__tools"><a class="btn btn--sm btn--quiet drawer__grow" href="#/c/' + ch.id + '/cdt/revue">Agrandir</a></p><nav class="rublist" aria-label="Second CDT">' + L.map(x => '<a class="rubitem" href="#/c/' + ch.id + '/cdt' + x[1] + '"><span class="rubitem__t"><strong>' + x[0] + '</strong><span class="rubitem__c" aria-hidden="true">›</span></span><small>' + x[2] + '</small></a>').join('') + '</nav><p class="drawer__foot"><a href="#/c/' + ch.id + '/cdt/config">Configuration du second CDT ›</a></p>';
   } else {
     d.className = 'drawer'; d.innerHTML = head('Transmission rapide.', 'Saisie au fil de l’eau') + '<form data-form="transmission" class="compose__f"><input type="hidden" name="contexte" value="' + esc(ctx) + '"><label class="sr-only" for="qt-text">Transmission au dossier</label><textarea id="qt-text" name="texte" class="compose__ta" data-input="tr-draft" rows="8" placeholder="Qu’avez-vous vu, appris, décidé ? Le brouillon est conservé pour ce chantier.">' + esc(K().draft[ch.id] || '') + '</textarea>' + drCtxHtml(ch) +
       '<div class="drawer__b"><button type="submit" class="btn" data-mode="save">' + ic('check', 18) + '<span>Enregistrer</span></button><button type="submit" class="btn btn--primary" data-mode="analyse">' + ic('spark', 18) + '<span>Enregistrer et analyser</span></button></div><p class="hint">Le contexte de saisie est conservé avec la note. ' + (mode === 'off' ? 'Second CDT désactivé : aucune analyse.' : mode === 'sim' ? 'L’analyse est une simulation à règles locales.' : '') + '</p></form>';
@@ -1462,6 +1737,24 @@ function closeDrawer(sync) {
   /* Le nouveau rendu remplace le bouton d'origine : on rend le focus à son équivalent (même action) pour ne pas le perdre sur la page. */
   const t = b && b.isConnected ? b : a ? $('#wsbar [data-action="' + a + '"]') || $('[data-action="' + a + '"]') : null; if (t) try { t.focus(); } catch (e) { }
 }
+/* Mission 2.2 (NAV-01) : sélecteur d'espace (largeur fixe) et onglets de rubriques. La dernière rubrique ouverte dans chaque espace
+   est mémorisée par chantier, pour la session seulement (préférence d'interface : rien n'est écrit dans les données). */
+const lastRubOf = (ch, k) => (ui.lastRub || {})[ch.id + '/' + k] || '';
+const spaceHref = (ch, k) => '#/c/' + ch.id + '/' + k + (k !== 'apercu' && lastRubOf(ch, k) ? '/' + lastRubOf(ch, k) : '');
+function spaceNav(ch, r) {
+  const cur = SPACES.find(x => x.k === r.space), base = '#/c/' + ch.id + '/';
+  const menu = '<ul id="spmenu" class="spsel__m" hidden>' + SPACES.map(x => '<li><a class="spsel__i" href="' + spaceHref(ch, x.k) + '"' + (r.space === x.k ? ' aria-current="page"' : '') + '>' + x.l + '</a></li>').join('') + '</ul>';
+  const R = cur && cur.k !== 'apercu' ? cur.rub.filter(x => !x.x) : [], X = cur ? cur.rub.filter(x => x.x) : [];
+  const tabs = R.map(x => '<a class="rubtabs__t" href="' + base + cur.k + '/' + x.k + '"' + (r.rub === x.k ? ' aria-current="page"' : '') + '>' + (x.t || x.l) + '</a>').join('') +
+    X.map(x => '<a class="rubtabs__x" href="' + base + cur.k + '/' + x.k + '"' + (r.rub === x.k ? ' aria-current="page"' : '') + '>' + x.l + ' ›</a>').join('');
+  return '<nav class="spnav" aria-label="Espaces et rubriques du chantier"><div class="spsel"><button type="button" class="spsel__b" data-action="spmenu" aria-expanded="false" aria-controls="spmenu"><span>' + (cur ? cur.l : 'Second CDT') + '</span>' + ic('down', 16) + '</button>' + menu + '</div>' +
+    (tabs ? '<div class="rubtabs">' + tabs + '</div>' : '') + '</nav>';
+}
+function spMenu(open, focusCur) {
+  const b = $('#wsbar .spsel__b'), m = $('#spmenu'); if (!b || !m) return;
+  m.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open && focusCur) { const a = m.querySelector('a[aria-current]') || m.querySelector('a'); if (a) a.focus(); }
+}
 function renderShell(r) {
   const ch = r.ws ? chById(r.id) : null, dark = document.documentElement.dataset.theme === 'dark';
   $('#site').innerHTML = '<div class="site__top"><a class="brand" href="#/chantiers" title="Mes chantiers"><img class="brand__logo brand__logo--l" src="logo-horizontal.svg" alt="Aplomb." width="1944" height="425"><img class="brand__logo brand__logo--d" src="logo-horizontal-dark.svg" alt="" width="1944" height="425"></a>' +
@@ -1470,10 +1763,10 @@ function renderShell(r) {
   const app = $('#app'); app.classList.toggle('app--ws', !!ch);
   if (ch) {
     const si = siteStats(ch) || { started: false }, cnt = railCounts(ch);
-    const phase = '<label class="sr-only" for="ch-phase">Phase du chantier</label><select id="ch-phase" class="chhead__phase" data-change="ch-phase">' + Object.keys(STATUT).map(k => '<option value="' + k + '"' + (ch.statut === k ? ' selected' : '') + '>' + STATUT[k] + '</option>').join('') + '</select>';
-    $('#wsbar').innerHTML = '<div class="chhead"><a class="chhead__back" href="#/chantiers">← Mes chantiers</a><div class="chhead__row"><div class="chhead__id"><p class="eyebrow mono">' + esc(ch.code) + ' · ' + (isEtude(ch) ? 'Étude' : 'Chantier') + (ch.statut === 'en_cours' && si.started ? ' · J' + si.days : '') + (ch.demo ? ' <span class="demo-tag mono" title="Ce dossier est un exemple fictif, jamais mélangé à vos données">DONNÉES FICTIVES</span>' : '') + '</p><h1 class="chhead__t" title="' + esc(ch.nom) + '">' + esc(ch.nom) + '</h1></div>' +
-      '<div class="chhead__a">' + phase + '<button type="button" class="btn btn--quick" data-action="quick-tr">' + ic('pen', 18) + '<span>Transmission</span></button><a class="btn btn--cdt" data-action="cdt-panel" href="#/c/' + ch.id + '/cdt"' + (r.ws === 'cdt' ? ' aria-current="page"' : '') + '>✧ Second CDT' + (cnt.cdt ? ' <span class="nav__n mono" title="' + cnt.cdt + ' à traiter">' + cnt.cdt + '</span>' : '') + '</a></div></div>' +
-      '<nav class="sptabs" aria-label="Espaces du chantier">' + SPACES.map(x => '<a href="#/c/' + ch.id + '/' + x.k + '"' + (r.space === x.k ? ' aria-current="page"' : '') + '>' + x.l + '</a>').join('') + '</nav></div>';
+    const phase = '<label class="chhead__ph" for="ch-phase"><span aria-hidden="true">●</span> Phase<span class="sr-only"> du chantier</span></label><select id="ch-phase" class="chhead__phase" data-change="ch-phase">' + Object.keys(STATUT).map(k => '<option value="' + k + '"' + (ch.statut === k ? ' selected' : '') + '>' + STATUT[k] + '</option>').join('') + '</select>';
+    $('#wsbar').innerHTML = '<div class="chhead"><a class="chhead__back" href="#/chantiers">← Mes chantiers</a><div class="chhead__row"><div class="chhead__id"><p class="eyebrow mono">' + esc(ch.code) + ' · ' + (isEtude(ch) ? 'Étude' : 'Chantier') + (ch.statut === 'en_cours' && si.started ? ' · J' + si.days : '') + (ch.demo ? ' <span class="demo-tag mono" title="Ce dossier est un exemple fictif, jamais mélangé à vos données">DONNÉES FICTIVES</span>' : '') + '</p><h1 class="chhead__t" title="' + esc(ch.nom) + '">' + esc(ch.nom) + '</h1><div class="chhead__phl">' + phase + '</div></div>' +
+      '<div class="chhead__a"><a class="btn btn--quick chhead__vis" href="' + spaceHref(ch, 'visualisations') + '"' + (r.space === 'visualisations' ? ' aria-current="page"' : '') + '>' + ic('vis', 18) + '<span>Visualisations</span></a><a class="btn btn--cdt" data-action="cdt-panel" href="#/c/' + ch.id + '/cdt"' + (r.ws === 'cdt' ? ' aria-current="page"' : '') + '>✧<span class="btn__l"> Second CDT</span>' + (cnt.cdt ? ' <span class="nav__n mono" title="' + cnt.cdt + ' à traiter">' + cnt.cdt + '</span>' : '') + '</a><button type="button" class="btn btn--quick" data-action="quick-tr">' + ic('pen', 18) + '<span>Transmission</span></button></div></div>' +
+      spaceNav(ch, r) + '</div>';
   } else $('#wsbar').innerHTML = '';
   $('#foot').innerHTML = r.ws ? '' : '<div class="foot__in"><div class="foot__brand"><p class="brand__t">Aplomb<span class="brand__dot">.</span></p><p class="muted">Votre second conducteur de travaux.</p><p class="muted">Le code calcule. Le second CDT analyse et challenge. Vous décidez.</p></div><nav aria-label="Pied de page"><p class="foot__h mono">Espaces</p><a href="#/chantiers">Mes chantiers</a><a href="#/atelier">Atelier technique</a><a href="#/bibliotheque">Bibliothèque</a></nav><nav aria-label="Réglages"><p class="foot__h mono">Réglages</p><button type="button" class="linklike" data-action="settings">Données et affichage</button></nav><p class="foot__n muted">Tes données restent sur cet appareil. Le second CDT est une simulation à règles locales, étiquetée comme telle.</p></div>';
   updateNet();
@@ -2061,7 +2354,7 @@ function phaseInfo(ch) {
 function dossierRow(ch, extra) {
   const n = acts(ch).length;
   return '<article class="crow crow--c" data-id="' + esc(ch.id) + '"><div class="crow__id"><span class="crow__code mono">' + esc(ch.code) + '</span><span class="status status--' + ch.statut + '">' + STATUT[ch.statut] + '</span></div><div class="crow__main"><h3><a href="' + wsHref(ch) + '">' + esc(ch.nom) + '</a></h3><p class="crow__meta">' + (ch.lieu ? esc(ch.lieu) + ' · ' : '') + '<span class="mono">' + phaseInfo(ch) + '</span></p>' +
-    (n ? '<details class="crow__det"><summary>Activités et indicateurs · ' + n + '</summary><div class="crow__pk">' + actPkRows(ch) + '</div></details>' : '') + '</div><div class="crow__a">' + (extra || '') + linkBtn('Ouvrir', wsHref(ch), { cls: 'btn--sm', icon: 'arrow' }) + '</div></article>';
+    (n ? '<details class="crow__det"><summary>Activités et indicateurs · ' + n + '</summary><div class="crow__pk">' + actPkRows(ch) + '</div></details>' : '') + '</div><div class="crow__a">' + (extra || '') + '<a class="crow__go" href="' + wsHref(ch) + '" aria-hidden="true" tabindex="-1">›</a></div></article>';
 }
 const CH_PH = [['all', 'Toutes'], ['etude', 'Étude'], ['preparation', 'Préparation'], ['en_cours', 'Exécution'], ['termine', 'Clôture']];
 const convBtn = ch => isEtude(ch) ? btn('Convertir en chantier', 'etude-conv', { cls: 'btn--sm btn--quiet', data: 'data-id="' + ch.id + '"', icon: 'site' }) + ' ' : '';
@@ -2069,7 +2362,7 @@ function chListHtml() {
   const q = (ui.fl.chq || '').trim().toLowerCase(), ph = ui.fl.chph || 'all';
   const L = state.chantiers.filter(c => !c.archivedAt && (ph === 'all' || c.statut === ph) && (!q || (c.code + ' ' + c.nom + ' ' + (c.lieu || '') + ' ' + (c.client || '')).toLowerCase().indexOf(q) >= 0));
   if (!L.length) return '<p class="muted clist-none">Aucun dossier ne correspond à la recherche.</p>';
-  const sec = (t, st) => { const G = L.filter(c => c.statut === st); return G.length ? '<section class="clist-sec"><h2 class="tgroup__h mono">' + t + ' · ' + G.length + '</h2><div class="clist">' + G.map(c => dossierRow(c, convBtn(c))).join('') + '</div></section>' : ''; };
+  const sec = (t, st) => { const G = L.filter(c => c.statut === st); return G.length ? '<details class="clist-sec grp" data-grp="ch:' + st + '"' + grpOpen('ch:' + st, st !== 'termine' || ph === st || !!q) + '><summary class="tgroup__h mono">' + t + ' · ' + G.length + '</summary><div class="clist">' + G.map(c => dossierRow(c, convBtn(c))).join('') + '</div></details>' : ''; };
   return sec('En cours', 'en_cours') + sec('En préparation', 'preparation') + sec('Études', 'etude') + sec('Terminés', 'termine');
 }
 /* Reprise : le dernier dossier ouvert et le dernier objet consulté (state.lastObj, champ facultatif sans migration), plus les reprises déjà calculées. Rien n'est inventé. */
@@ -2246,12 +2539,23 @@ function weekBars(V, st) {
   const mx = Math.max(V.cadencePrev * 1.25, ...J.map(e => e.qty), 1);
   return '<div class="bars" role="img" aria-label="Quantités des quatorze dernières journées, ligne du prévu à ' + nf(V.cadencePrev, 1) + '"><div class="bars__plan" style="bottom:' + (V.cadencePrev / mx * 100) + '%"><span class="mono">prévu ' + nf(V.cadencePrev, 1) + '</span></div>' + J.map(e => '<div class="bars__c"><i class="bar bar--' + e.prov + '" style="height:' + (e.qty / mx * 100) + '%" title="' + fmtD(e.date) + ' : ' + nf(e.qty) + ' ' + V.unite + '"></i><span class="mono">' + parseD(e.date).getDate() + '</span>' + (e.perdues ? '<b class="bars__l" title="' + nf(e.perdues, 1) + ' h perdues"></b>' : '') + '</div>').join('') + '</div><p class="legend"><span class="legend__i"><i class="lg lg--bmes"></i>Mesuré</span><span class="legend__i"><i class="lg lg--bdec"></i>Déclaré</span><span class="legend__i"><i class="lg lg--lost"></i>Heures perdues</span></p>';
 }
+/* Mission 2.2, lot 0 : une journée saisie ne change jamais la phase. Si le chantier est encore en préparation, on PROPOSE le passage
+   en exécution ; il n'a lieu qu'après confirmation (dialogue phase-set), et il est tracé. Refuser ne retire rien. */
+function phaseSugHtml(ch) {
+  if (ui.phaseSug !== ch.id || ch.statut !== 'preparation') return '';
+  return '<div class="phsug" id="phase-sug" role="status"><p><strong>Journée enregistrée.</strong> Le chantier est toujours « ' + esc(STATUT[ch.statut]) + ' ». Passer en phase Exécution ?</p><div class="phsug__a">' +
+    btn('Passer en Exécution…', 'phase-ask', { cls: 'btn--primary btn--sm', data: 'data-to="en_cours"' }) + btn('Plus tard', 'phase-later', { cls: 'btn--quiet btn--sm' }) + '</div></div>';
+}
+function dlgPhase(ch, to) {
+  openDlg('Changer de phase', '<p>Passer « ' + esc(ch.nom) + ' » de <strong>' + esc(STATUT[ch.statut]) + '</strong> à <strong>' + esc(STATUT[to]) + '</strong> ?</p><p class="muted">Le changement est enregistré dans l’historique du dossier. Aucune donnée n’est modifiée ni supprimée.</p>' +
+    dlgForm('phase-set', '', 'Confirmer le changement', '<input type="hidden" name="ch" value="' + esc(ch.id) + '"><input type="hidden" name="to" value="' + esc(to) + '">'));
+}
 function pageJournal() {
   const ch0 = active(); if (!isEtude(ch0)) { const g0 = needPlan(ch0, 'Journal quotidien', 'JOURNAL'); if (g0) return g0; }
   const ch = ch0, V = av(ch), st = stats(V), hist = st.J.slice().reverse(), many = acts(ch).length > 1;
   if (isEtude(ch)) return pageHead(esc(ch.code) + ' / JOURNAL', 'Journal', '') + empty('Une étude n’a pas de journal', 'Le journal quotidien commence lorsque l’étude devient un chantier.', btn('Convertir en chantier', 'etude-conv', { cls: 'btn--primary', data: 'data-id="' + ch.id + '"', icon: 'site' }));
   return pageHead(esc(ch.code) + ' / JOURNAL', 'Journal quotidien', 'Une saisie par activité et par jour. Quatre champs suffisent : la date, la quantité, l’effectif et les heures perdues. Le reste est facultatif.') +
-    (ch.statut === 'termine' ? '<p class="muted">Ce chantier est terminé : le journal est en lecture seule.</p>' : '') + actChips(ch, V.actId) +
+    (ch.statut === 'termine' ? '<p class="muted">Ce chantier est terminé : le journal est en lecture seule.</p>' : '') + phaseSugHtml(ch) + actChips(ch, V.actId) +
     '<div class="jlayout"><section class="block" aria-labelledby="j-1"><h2 id="j-1" class="block__title"><span class="mono">A</span>Ma journée' + (many ? ' · ' + esc(V.act.nom) : '') + '</h2>' + (ch.statut === 'termine' ? '' : journalForm(ch, {})) + '</section><section class="block" aria-labelledby="j-2"><h2 id="j-2" class="block__title"><span class="mono">B</span>Quatorze dernières journées</h2>' + weekBars(V, st) + '</section></div>' +
     '<section class="block" aria-labelledby="j-3"><h2 id="j-3" class="block__title"><span class="mono">C</span>Historique · ' + esc(V.act.nom) + '</h2>' + (hist.length ? '<table class="table table--stack"><thead><tr><th scope="col">Date</th><th scope="col">' + esc(V.metrique) + '</th><th scope="col">Effectif</th><th scope="col">Heures perdues</th><th scope="col">Cause</th><th scope="col">Source</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' + hist.map(e => '<tr><th scope="row" data-l="Date">' + fmtDW(e.date) + '</th><td class="mono" data-l="' + esc(V.metrique) + '">' + nf(e.qty, e.qty % 1 ? 1 : 0) + ' ' + V.unite + '</td><td class="mono" data-l="Effectif">' + e.effectif + '</td><td class="mono" data-l="Heures perdues">' + nf(e.perdues, 1) + ' h</td><td data-l="Cause">' + esc(e.cause || '—') + '</td><td data-l="Source">' + provTag(e.prov) + '</td><td class="table__a"><button type="button" class="icon-btn" data-action="journal-edit" data-id="' + e.id + '" aria-label="Modifier la journée du ' + fmtD(e.date) + '">' + ic('edit', 20) + '</button><button type="button" class="icon-btn" data-action="journal-del" data-id="' + e.id + '" aria-label="Supprimer la journée du ' + fmtD(e.date) + '">' + ic('trash', 20) + '</button></td></tr>').join('') + '</tbody></table>' : '<p class="muted">Aucune journée enregistrée pour cette activité.</p>') + '</section>';
 }
@@ -2338,9 +2642,26 @@ function pageBiblio() {
   /* M2-10 : cinq collections (UX V2.1) — Retours d'expérience (enseignements et chantiers de référence), Rendements, Méthodes (sa propre adresse),
      Documentation (non développée), Modèles et checklists (anciens « Documents types »). Les calculs enregistrés sont l'historique de l'Atelier. */
   const tab = ui.tab.biblio === 'fiches' || ui.tab.biblio === 'refs' ? 'ens' : ui.tab.biblio, B = state.biblio, q = ui.fl.bq.trim().toLowerCase();
-  const tabs = [['ens', 'Retours d’expérience'], ['rend', 'Rendements'], ['meth', 'Méthodes'], ['doc', 'Documentation'], ['docs', 'Modèles et checklists']];
+  const tabs = [['all', 'Toutes'], ['ens', 'Retours d’expérience'], ['rend', 'Rendements'], ['meth', 'Méthodes'], ['doc', 'Documentation'], ['docs', 'Modèles et checklists']];
   const m = s => !q || s.toLowerCase().indexOf(q) >= 0;
   let body = '';
+  /* Mission 2.2 (BIB-01) : vue « Toutes » — les cinq collections en groupes repliables (repli mémorisé), recherche commune ; chaque élément s'ouvre dans sa collection. Les états (D7) arrivent au lot 5. */
+  if (tab === 'all') { const g = (k, t, items, nd) => '<details class="grp bibg" data-grp="bib:' + k + '"' + grpOpen('bib:' + k, true) + '><summary class="tgroup__h">' + t + (nd ? ' <span class="muted">· non développée</span>' : ' · ' + items.length) + '</summary>' + (nd ? '<p class="muted bibg__nd">' + stBadge('Non développé', 'off') + ' Normes, guides et fiches produits : collection non développée dans cette version.</p>' : items.length ? '<ul class="bibl">' + items.join('') + '</ul>' : '<p class="muted bibg__nd">Aucun élément' + (q ? ' pour cette recherche' : '') + '.</p>') + '</details>';
+    /* D7 : chaque élément porte son état (modifiable ici, tracé sur l'élément) ; les éléments archivés quittent leur collection pour le groupe « Archivées », replié, sans être supprimés. */
+    const etSel = (c, x) => '<label class="bibl__et"><span class="sr-only">État</span><select data-change="bib-etat" data-c="' + c + '" data-id="' + esc(x.id) + '"><option value=""' + (x.etat ? '' : ' selected') + '>État non renseigné</option>' + Object.keys(BIB_ETAT).map(k => '<option value="' + k + '"' + (x.etat === k ? ' selected' : '') + '>' + BIB_ETAT[k] + '</option>').join('') + '</select></label>';
+    const it = (c, x, href, t, meta, act) => '<li class="bibl__i"><div><h3>' + (href ? '<a href="' + href + '">' + t + '</a>' : act ? '<button type="button" class="linklike" data-action="tab" data-key="biblio" data-tab="' + act + '">' + t + '</button>' : t) + '</h3><p class="muted">' + meta + '</p></div>' + etSel(c, x) + (href ? '<a class="crow__go" href="' + href + '" aria-hidden="true" tabindex="-1">›</a>' : '<span></span>') + '</li>';
+    const live = x => x.etat !== 'archivee', arch = x => x.etat === 'archivee';
+    const F = f => it('fiches', f, '#/bibliotheque/methodes/' + f.id, esc(f.titre), 'Méthodes · ' + esc(f.fam || 'famille non renseignée')), E = e => it('ens', e, '', esc(e.texte), 'Enseignement · ' + esc(e.source || 'provenance non renseignée'), 'ens'),
+      Rr = r => it('rend', r, '', esc(r.tache) + ' <span class="mono">' + nf(r.valeur, r.valeur < 1 ? 2 : 0) + ' ' + esc(r.unite) + '</span>', 'Rendement · ' + esc(r.source || 'provenance non renseignée'), 'rend'), D = d => it('docs', d, '', esc(d.nom), 'Modèle · ' + (d.source ? esc(d.source) : 'provenance non renseignée'), 'docs');
+    const mF = f => m(f.titre + ' ' + (f.fam || '')), mE = e => m(e.texte + e.source), mR = r => m(r.tache + r.source), mD = d => m(d.nom);
+    const A = B.fiches.filter(arch).filter(mF).map(F).concat(B.ens.filter(arch).filter(mE).map(E), B.rend.filter(arch).filter(mR).map(Rr), B.docs.filter(arch).filter(mD).map(D));
+    body = g('meth', 'Méthodes', B.fiches.filter(live).filter(mF).map(F), false) +
+      g('ens', 'Retours d’expérience', B.ens.filter(live).filter(mE).map(E), false) +
+      g('rend', 'Rendements', B.rend.filter(live).filter(mR).map(Rr), false) +
+      g('docs', 'Modèles et checklists', B.docs.filter(live).filter(mD).map(D), false) +
+      g('doc', 'Documentation', [], true) +
+      (A.length ? '<details class="grp bibg" data-grp="bib:archivees"' + grpOpen('bib:archivees', false) + '><summary class="tgroup__h">Archivées · ' + A.length + '</summary><ul class="bibl">' + A.join('') + '</ul></details>' : '');
+  }
   if (tab === 'ens') body = '<form class="addrow" data-form="add-ens">' + textArea('en-t', 'texte', 'Nouvel enseignement', '', { rows: 2 }) + inputField('en-s', 'source', 'Source', ch0Name(), {}) + '<button type="submit" class="btn btn--primary">' + ic('plus', 18) + '<span>Ajouter</span></button></form>' + (B.ens.filter(e => m(e.texte + e.source)).map(e => '<article class="ens"><p class="ens__t">' + provTag('enseignement') + '<span>' + esc(e.texte) + '</span></p><p class="ens__s mono">' + esc(e.source) + ' · ' + fmtDY(e.date) + ' <button type="button" class="linklike" data-action="ens-del" data-id="' + e.id + '">Supprimer</button></p></article>').join('') || '<p class="muted">Aucun enseignement ne correspond.</p>');
   else if (tab === 'rend') body = (B.rend.length ? '<table class="table table--stack"><thead><tr><th scope="col">Tâche</th><th scope="col">Rendement</th><th scope="col">Source</th><th scope="col">Jours</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>' + B.rend.filter(r => m(r.tache + r.source)).map(r => '<tr><th scope="row" data-l="Tâche">' + esc(r.tache) + '</th><td class="mono" data-l="Rendement">' + nf(r.valeur, r.valeur < 1 ? 2 : 0) + ' ' + esc(r.unite) + ' ' + provTag('enseignement') + '</td><td data-l="Source" class="muted">' + esc(r.source) + '</td><td class="mono" data-l="Jours">' + r.n + '</td><td class="table__a">' + (r.unite === 'm/pers·h' ? linkBtn('Utiliser', '#/atelier/rendement', { cls: 'btn--sm', icon: 'arrow' }).replace('<a ', '<a data-action="use-rend" data-id="' + r.id + '" ') : '') + '</td></tr>').join('') + '</tbody></table>' : empty('Aucun rendement capitalisé', 'Les rendements constatés sur tes chantiers s’ajoutent ici quand tu capitalises un dossier.', '')) + '<p class="foot-note">Un rendement enregistré à la clôture d’une activité rejoint cette table et devient une référence pour les prochains calculs, dans la même unité.</p>';
   if (tab === 'ens') { const T = state.chantiers.filter(c => c.statut === 'termine'); body += '<h3 class="sub">Chantiers de référence</h3>' + (T.length || B.refs.length ? '<div class="refs">' + T.map(c => '<article class="ref"><h3>' + esc(c.nom) + '</h3><p class="mono muted">' + esc(c.code) + (c.cloture && c.cloture.fin ? ' · terminé le ' + fmtDY(c.cloture.fin) : ' · terminé, bilan de clôture non établi') + '</p><dl class="dl">' + ((c.cloture || {}).acts || []).map(a => '<div><dt>' + esc(a.nom) + '</dt><dd class="mono">' + nf(a.qty) + ' ' + esc(a.unite) + ' · ' + nf(a.cadence, 1) + ' ' + esc(a.unite) + '/j · ' + a.effectif + ' pers.</dd></div>').join('') + '</dl><p class="prose">' + esc((c.cloture || {}).texte || '') + '</p></article>').join('') + B.refs.map(c => '<article class="ref"><h3>' + esc(c.nom) + '</h3><p class="mono muted">' + c.annee + '</p><p class="prose">' + esc(c.detail) + '</p></article>').join('') + '</div>' : empty('Aucun chantier de référence', 'Un chantier terminé devient une référence.', '')); }
@@ -2354,12 +2675,25 @@ function pageBiblio() {
 /* ---------- M2-3 : en-tête de rubrique, pages d'entrée des espaces, rubriques non développées, Prévu / réalisé ---------- */
 function rubHead(ch, S) {
   const sp = S.sp || SPACES.find(x => x.k === S.space), R = S.R, base = '#/c/' + ch.id + '/' + sp.k;
-  if (sp.k === 'apercu') return '<div class="rubhead"><p class="eyebrow mono">APERÇU</p><h1>Aperçu.</h1></div>';
-  if (R.entry) return '<div class="rubhead"><p class="eyebrow mono">' + sp.l.toUpperCase() + '</p><h1>' + sp.l + '.</h1></div>';
-  const eb = '<p class="eyebrow mono">' + (sp.l + ' / ' + R.l).toUpperCase() + '</p>';
+  if (sp.k === 'apercu') return '<div class="rubhead sr-only"><p class="eyebrow mono">APERÇU</p><h1>Aperçu.</h1></div>'; /* V3 : l'espace est nommé par le sélecteur ; titre conservé pour les lecteurs d'écran */
+  const rt = sp.vis ? '<a class="btn btn--quiet retour-travail" href="' + ((ui.work || {})[ch.id] || '#/c/' + ch.id + '/apercu') + '">← Retour au travail</a>' : '';
+  if (R.entry) return '<div class="rubhead"><p class="eyebrow mono">' + sp.l.toUpperCase() + '</p><div class="rubhead__row"><h1>' + sp.l + '.</h1>' + rt + '</div></div>';
+  const eb = '<p class="eyebrow mono' + (S.obj ? '' : ' sr-only') + '">' + (sp.l + ' / ' + R.l).toUpperCase() + '</p>'; /* V3 : repère réservé aux lecteurs d'écran sur une page de rubrique */
   if (S.obj) return '<div class="rubhead rubhead--obj">' + eb + '<a class="btn btn--quiet btn--sm" href="' + base + '/' + R.k + '">← ' + R.l + '</a></div>';
-  return '<div class="rubhead">' + eb + '<div class="rubhead__row"><h1>' + R.l + '.</h1><a class="btn btn--quiet" href="' + base + '">← ' + sp.l + '</a></div></div>';
+  return '<div class="rubhead rubhead--v3">' + eb + '<div class="rubhead__row"><h1>' + R.l + '</h1><span class="rubhead__a">' + rt + '<a class="btn btn--quiet" href="' + base + '">← ' + sp.l + '</a></span></div></div>';
 }
+/* C3 : Dossier › Ouvrage et installations porte le bloc « Méthodes et contraintes » (écran de préparation existant, inchangé). */
+function pageOuvrage() {
+  const ch = active();
+  return '<section class="wpanel wpanel--nd"><p class="nd-tag mono">' + ND + '</p><p>Le modèle ne décrit pas encore la géométrie de l’ouvrage, ses accès ni ses emprises. Ce qui en est connu se transmet et se retrouve dans <a href="#/c/' + ch.id + '/dossier/connaissances">Connaissances</a>, avec sa source.</p></section>' +
+    '<section class="ouvmeth" aria-labelledby="ouv-m"><h2 id="ouv-m" class="ouvmeth__h">Méthodes et contraintes</h2>' + pagePreparation() + '</section>';
+}
+/* C3 : Bilan › Décisions = retour sur les décisions (registre) + historique des modifications (chronologie existante). */
+function pageDecisions() {
+  const ch = active();
+  return pageRegistre() + '<section class="ouvmeth" aria-labelledby="hist-m"><h2 id="hist-m" class="ouvmeth__h">Historique des modifications</h2>' + tabHistorique(ch) + '</section>';
+}
+/* Visualisations (NAV-01) : calques construits au lot 4 sur les données existantes ; d'ici là, signalés sobrement. */
 function pageEntree() {
   const ch = active(), S = ui.cur, sp = S.sp, cnt = railCounts(ch);
   const items = sp.rub.map(r => '<a class="rubitem' + (r.nd ? ' rubitem--nd' : '') + '" href="#/c/' + ch.id + '/' + sp.k + '/' + r.k + '"><span class="rubitem__t"><strong>' + r.l + '</strong>' + (cnt[r.ws] && !r.prep && !r.tab && !r.reg && !r.nd ? ' <span class="nav__n mono" title="' + cnt[r.ws] + ' à traiter">' + cnt[r.ws] + '</span>' : '') + '<span class="rubitem__c" aria-hidden="true">›</span></span><small>' + (r.nd ? '<span class="nd-tag mono">' + ND + '</span> · ' : '') + r.d + '</small></a>').join('');
@@ -2384,7 +2718,7 @@ function pageBilanPR() {
     return '<tr><th scope="row" data-l="Activité">' + esc(a.nom) + '</th><td class="mono" data-l="Prévu">' + q(a.quantite) + '</td><td class="mono" data-l="Réalisé">' + (st.J.length ? q(st.cum) + ' ' + provTag(st.cumProv) : NR) + '</td><td class="mono" data-l="Reste">' + (st.J.length ? q(st.remaining) : NR) + '</td><td class="mono" data-l="Fin prévue">' + fmtDY(st.endPlan) + '</td><td class="mono" data-l="Fin réelle ou projetée">' + (fin ? fmtDY(fin) + (st.remaining && !done ? ' ' + provTag('hypothese') : '') : NR) + '</td><td class="mono" data-l="Heures perdues">' + (st.J.length ? nf(st.lost, 1) + ' h' : NR) + '</td></tr>'; }).join('');
   const c = ch.cloture;
   return '<section class="block"><h2 class="block__title">Par activité</h2><p class="muted">Chaque activité garde son unité : aucune somme entre activités. Le réalisé vient du Journal de chantier, seule source.</p><table class="table table--stack prtab"><thead><tr><th scope="col">Activité</th><th scope="col">Prévu</th><th scope="col">Réalisé</th><th scope="col">Reste</th><th scope="col">Fin prévue</th><th scope="col">Fin réelle ou projetée</th><th scope="col">Heures perdues</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    (done ? '' : '<p><a href="#/c/' + ch.id + '/execution/pilotage">Écarts en cours, causes et projection : Exécution › Pilotage des écarts ›</a></p>') + '</section>' +
+    (done ? '' : '<p><a href="#/c/' + ch.id + '/execution/pilotage">Écarts en cours, causes et projection : Exécution › Écarts ›</a></p>') + '</section>' +
     (done && c ? '<div class="block"><h2 class="block__title">Bilan de clôture</h2><table class="table table--stack"><thead><tr><th scope="col">Activité</th><th scope="col">Quantité</th><th scope="col">Durée</th><th scope="col">Cadence réelle</th><th scope="col">Rendement</th><th scope="col">Effectif</th></tr></thead><tbody>' + (c.acts || []).map(a => '<tr><th scope="row" data-l="Activité">' + esc(a.nom) + '</th><td class="mono" data-l="Quantité">' + nf(a.qty) + ' ' + esc(a.unite) + '</td><td class="mono" data-l="Durée">' + a.jours + ' j</td><td class="mono" data-l="Cadence réelle">' + nf(a.cadence, 1) + ' ' + esc(a.unite) + '/j</td><td class="mono" data-l="Rendement">' + nf(a.rho, 3) + ' ' + esc(a.unite) + '/pers·h ' + provTag('enseignement') + '</td><td class="mono" data-l="Effectif">' + a.effectif + ' pers.</td></tr>').join('') + '</tbody></table><p class="prose">' + esc(c.texte) + '</p></div>' : done ? '<p class="muted">Bilan de clôture non établi.</p>' : '');
 }
 
@@ -2466,6 +2800,10 @@ function sujetSetEtat(chId, s, etat) {
   if (!SU_ETAT[etat] || s.etat === etat) return false; if (etat === 'traite') return sujetClose(chId, s);
   const a = s.etat; s.etat = etat; if (s.closedAt) s.closedAt = null; kHist(chId, 'etat', 'suj', s.id, a, etat); return true;
 }
+/* Mission 2.2 (D1) : priorité (P0–P3) et thème facultatifs. Absents = null (« Non renseignée ») : aucune migration, aucune valeur supposée. Tracés. */
+const SU_PRIO = { P0: 'P0 — critique', P1: 'P1 — haute', P2: 'P2 — normale', P3: 'P3 — basse' };
+function sujetSetPriorite(chId, s, p) { p = SU_PRIO[p] ? p : null; if ((s.priorite || null) === p) return false; const a = s.priorite || null; s.priorite = p; kHist(chId, 'priorite', 'suj', s.id, a, p); return true; }
+function sujetSetTheme(chId, s, t) { t = (t || '').trim().slice(0, 80) || null; if ((s.theme || null) === t) return false; const a = s.theme || null; s.theme = t; kHist(chId, 'theme', 'suj', s.id, a, t); return true; }
 function sujetSetBloquant(chId, s, v) { v = !!v; if (s.bloquant === v) return false; const a = s.bloquant; s.bloquant = v; kHist(chId, 'bloquant', 'suj', s.id, a, v); return true; }
 function sujetOpenItems(chId, s) {
   const ch = chById(chId), L = t => itemsOfSujet(s.id, t);
@@ -2544,6 +2882,8 @@ function depAdd(chId, aId, preId) {
   kLink(chId, 'act', aId, 'dependDe', 'act', preId); kHist(chId, 'dependance', 'act', aId, null, { prerequis: preId }); return null;
 }
 /* États dérivés : blocage, retard, revue requise. Aucune date fabriquée. */
+/* Retard affiché : jamais « 0 j » (échéance un vendredi, consultation le week-end : échéance dépassée, aucun jour ouvré écoulé). */
+const retardTxt = i => i.retardJ > 0 ? i.retardJ + ' j ouvré' + (i.retardJ > 1 ? 's' : '') : 'échéance dépassée';
 function actInfo(a) {
   const deps = depsOf(a.id), unsat = deps.filter(d => d.etat !== 'terminee'), cancelled = deps.filter(d => d.etat === 'annulee' && !(a.depReview || {})[d.id]);
   const open = isOpenAct(a);
@@ -2584,7 +2924,7 @@ const actionsOfInc = id => K().lien.filter(l => l.relation === 'traite' && l.toT
 function alertes(chId) {
   const ch = chById(chId), A = kOf('act', chId).filter(isOpenAct), out = [];
   A.forEach(a => { const i = actInfo(a);
-    if (i.late) out.push({ k: 'retard', n: a.priorite === 'P0' ? 0 : 1, t: 'Action en retard de ' + i.retardJ + ' j ouvré' + (i.retardJ > 1 ? 's' : '') + ' : ' + a.titre, href: 'actions/' + a.id });
+    if (i.late) out.push({ k: 'retard', n: a.priorite === 'P0' ? 0 : 1, t: (i.retardJ > 0 ? 'Action en retard de ' + retardTxt(i) : 'Échéance dépassée, aucun jour ouvré écoulé') + ' : ' + a.titre, href: 'actions/' + a.id });
     else if (i.soon) out.push({ k: 'echeance', n: 3, t: 'Échéance proche (' + fmtDW(a.echeance) + ') : ' + a.titre, href: 'actions/' + a.id });
     if (a.priorite === 'P0' && i.blocked) out.push({ k: 'bloc', n: 0, t: 'P0 bloquée : ' + a.titre + ' — attend ' + (i.reasons[0] || 'un déblocage'), href: 'actions/' + a.id });
     if (i.cancelled.length) out.push({ k: 'revue-dep', n: 1, t: 'Prérequis annulé à revoir pour « ' + a.titre + ' »', href: 'actions/' + a.id });
@@ -2921,7 +3261,7 @@ function composer(ch, bare) {
     lastHtml = '<div class="tr-last" role="status" aria-live="polite"><span class="tr-last__ic" aria-hidden="true">' + ic(stt === 'echec' ? 'alert' : stt === 'analysee' ? 'check' : stt === 'en_cours' ? 'clock' : 'pen', 20) + '</span><div><strong>Transmission enregistrée à ' + fmtDT(last.createdAt) + '.</strong> ' + stBadge(TR_STATE[stt], stt === 'echec' ? 'warn' : stt === 'analysee' ? 'ok' : stt === 'en_cours' ? 'ia' : 'n') + '<p class="muted">' + (stt === 'non_analysee' ? 'Conservée telle quelle, sans appel au second CDT.' : stt === 'en_cours' ? 'Le second CDT lit votre note. Elle est déjà conservée.' : stt === 'echec' ? esc(a ? a.error : '') : 'Résultat disponible, avec le texte source.') + '</p><p class="tr-last__a">' + (stt === 'analysee' ? '<a class="btn btn--sm" href="' + wsHref(ch, 'cdt') + '/a/' + a.id + '">Voir le résultat</a>' : '') + (stt === 'echec' ? btn('Réessayer l’analyse', 'k-analyse', { cls: 'btn--sm', data: 'data-ids="' + last.id + '"', icon: 'arrow' }) : '') + (stt === 'non_analysee' ? btn('Analyser maintenant', 'k-analyse', { cls: 'btn--sm', data: 'data-ids="' + last.id + '"', icon: 'spark' }) : '') + '<a class="btn btn--sm btn--quiet" href="' + wsHref(ch, 'connaissance') + '/t/' + last.id + '">Voir le texte</a></p></div></div>';
   }
   return (bare ? '<div class="compose compose--bare">' : '<section class="compose" aria-labelledby="cp-t"><div class="compose__h"><h2 id="cp-t" class="block__title"><span class="mono">A</span>Transmettre</h2><span class="compose__ia mono">Second CDT : ' + iaLabel() + '</span></div>') +
-    '<form data-form="transmission" class="compose__f"><label class="sr-only" for="tr-text">Transmission au dossier</label><textarea id="tr-text" name="texte" class="compose__ta" data-input="tr-draft" rows="7" placeholder="Qu’avez-vous vu, appris, décidé, compris ? Écrivez librement : aucune catégorie à choisir. Sur téléphone, le micro du clavier permet de dicter.">' + esc(draft) + '</textarea>' + drCtxHtml(ch) +
+    '<form data-form="transmission" class="compose__f"><label class="sr-only" for="tr-text">Transmission au dossier</label><textarea id="tr-text" name="texte" class="compose__ta" data-input="tr-draft" rows="' + (bare ? 2 : 7) + '" placeholder="Qu’avez-vous vu, appris, décidé, compris ? Écrivez librement : aucune catégorie à choisir. Sur téléphone, le micro du clavier permet de dicter.">' + esc(draft) + '</textarea>' + drCtxHtml(ch) +
     '<div class="compose__docs">' + docs.map(d => '<span class="sj">' + ic('method', 14) + esc(d.nom) + '<button type="button" class="sj__x" data-action="k-doc-unpick" data-id="' + d.id + '" aria-label="Retirer ' + esc(d.nom) + '">×</button></span>').join('') + btn('Joindre une référence', 'k-doc-pick', { cls: 'btn--sm btn--quiet', icon: 'link' }) + '</div>' +
     '<div class="compose__b"><div class="compose__bb"><button type="submit" class="btn btn--lg" data-mode="save">' + ic('check', 20) + '<span>Enregistrer</span></button><span class="hint">Garde la note. Aucun appel IA.</span></div><div class="compose__bb"><button type="submit" class="btn btn--primary btn--lg" data-mode="analyse">' + ic('spark', 20) + '<span>Enregistrer et analyser</span></button><span class="hint">Garde la note, puis ' + (off ? 'demande une analyse si le second CDT est activé (actuellement désactivé).' : iaMode() === 'sim' ? 'lance une <strong>simulation</strong> d’analyse.' : 'demande l’analyse.') + '</span></div></div></form>' + lastHtml + (bare ? '</div>' : '</section>');
 }
@@ -2940,7 +3280,7 @@ function revueChanges(rv, ch) {
    Aucune donnée propre : tout est lu dans les objets du dossier, et l'affichage n'écrit rien (aucune revue ni analyse lancée). */
 const NR = '<span class="muted">Non renseigné</span>';
 const apm = L => '<dl class="apm">' + L.map(x => '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>').join('') + '</dl>';
-function apSituation(ch) {
+function apSituation(ch, kpiOnly) {
   const si = siteStats(ch), A = kOf('act', ch.id).filter(isOpenAct), nb = A.filter(a => actInfo(a).blocked).length, nc = conflictsOf(ch.id).length;
   const deb = ch.debut ? fmtDY(nextWork(ch.debut)) : NR, n = acts(ch).length;
   let m, extra = '';
@@ -2956,16 +3296,18 @@ function apSituation(ch) {
     if (si) extra += '<ul class="apact">' + si.per.map(x => '<li><span>' + esc(x.a.nom) + '</span><span class="mono">' + nf(x.st.cum, x.st.cum % 1 ? 1 : 0) + ' / ' + nf(x.a.quantite) + ' ' + esc(x.a.unite) + ' · ' + nf(x.st.pct * 100) + ' %</span></li>').join('') + '</ul><p><a href="#/c/' + ch.id + '/execution/pilotage">Pilotage des écarts ›</a></p>';
   }
   const info = [ch.lieu, ch.client].filter(Boolean).map(esc).join(' · ');
-  return '<section class="wpanel apb apb--sit" aria-labelledby="ap-1"><h2 id="ap-1">Situation générale</h2><p class="muted">' + (info || 'Lieu et client non renseignés.') + ' · <span class="status status--' + ch.statut + '">' + STATUT[ch.statut] + '</span></p>' + apm(m) + extra + '</section>';
+  /* Mission 2.2 (APE-01) : les indicateurs propres à la phase forment la ligne d'en-tête de l'Aperçu ; le bloc Situation garde le contexte et le détail par activité. */
+  if (kpiOnly) return '<dl class="apkpi" aria-label="Indicateurs de la phase">' + m.map(x => '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>').join('') + '</dl>';
+  return '<section class="wpanel apb apb--sit" aria-labelledby="ap-1"><h2 id="ap-1">Situation</h2><p class="muted">' + (info || 'Lieu et client non renseignés.') + ' · <span class="status status--' + ch.statut + '">' + STATUT[ch.statut] + '</span></p>' + extra + (extra ? '' : '<p class="muted">Les indicateurs de la phase sont en tête de l’Aperçu.</p>') + '</section>';
 }
 function apPriorites(ch) {
   const A = kOf('act', ch.id).filter(isOpenAct).map(a => ({ a, i: actInfo(a) })).sort((x, y) => x.a.priorite < y.a.priorite ? -1 : x.a.priorite > y.a.priorite ? 1 : (x.i.late ? -1 : 1)).slice(0, 5);
   const pend = nbPend(ch.id), AL = alertes(ch.id).filter(x => !A.some(y => x.href === 'actions/' + y.a.id) && !(pend && x.href === 'cdt/arbitrage')).slice(0, 5);
   const alHref = a => wsHref(ch, a.href.split('/')[0]) + (a.href.indexOf('/') > 0 ? '/' + a.href.split('/').slice(1).join('/') : '');
   const L = (pend ? ['<li class="todo__i"><span class="pri pri--ia mono" aria-hidden="true">✧</span><span class="todo__t"><a href="' + wsHref(ch, 'cdt') + '/arbitrage">' + pend + ' proposition' + (pend > 1 ? 's' : '') + ' du second CDT à arbitrer</a><span class="todo__s">Aucune n’a d’effet tant que vous ne l’avez pas retenue.</span></span></li>'] : [])
-    .concat(A.map(x => '<li class="todo__i"><span class="pri pri--' + x.a.priorite + ' mono" title="' + AC_PRIO[x.a.priorite] + '">' + x.a.priorite + '</span><span class="todo__t"><a href="' + wsHref(ch, 'actions') + '/' + x.a.id + '">' + esc(x.a.titre) + '</a><span class="todo__s">' + (x.i.blocked ? '<strong class="blk">Bloquée</strong> · ' + esc(x.i.reasons[0]) : x.i.late ? '<strong class="neg">En retard de ' + x.i.retardJ + ' j</strong>' : AC_ETAT[x.a.etat]) + (x.a.echeance ? ' · échéance ' + fmtDW(x.a.echeance) : '') + '</span></span></li>'))
+    .concat(A.map(x => '<li class="todo__i"><span class="pri pri--' + x.a.priorite + ' mono" title="' + AC_PRIO[x.a.priorite] + '">' + x.a.priorite + '</span><span class="todo__t"><a href="' + wsHref(ch, 'actions') + '/' + x.a.id + '">' + esc(x.a.titre) + '</a><span class="todo__s">' + (x.i.blocked ? '<strong class="blk">Bloquée</strong> · ' + esc(x.i.reasons[0]) : x.i.late ? '<strong class="neg">' + (x.i.retardJ > 0 ? 'En retard de ' + retardTxt(x.i) : 'Échéance dépassée') + '</strong>' : AC_ETAT[x.a.etat]) + (x.a.echeance ? ' · échéance ' + fmtDW(x.a.echeance) : '') + '</span></span></li>'))
     .concat(AL.map(a => '<li class="todo__i al al--' + a.k + '"><span class="al__ic" aria-hidden="true">' + ic(a.n <= 1 ? 'alert' : 'clock', 16) + '</span><span class="todo__t"><a href="' + alHref(a) + '">' + esc(a.t) + '</a><span class="todo__s">Alerte calculée, sans IA</span></span></li>'));
-  return '<section class="wpanel apb apb--pri" aria-labelledby="ap-2"><h2 id="ap-2">À traiter en priorité</h2>' + (L.length ? '<ul class="todo">' + L.join('') + '</ul>' : '<p class="muted">Rien d’urgent : aucune action ouverte prioritaire, aucune alerte calculée, aucune proposition en attente.</p>') + '<p class="more"><a class="arrow-link" href="' + wsHref(ch, 'actions') + '">Toutes les actions ' + ic('arrow', 16) + '</a></p></section>';
+  return '<section class="wpanel apb apb--pri" aria-labelledby="ap-2"><h2 id="ap-2">Points prioritaires</h2>' + (L.length ? '<ul class="todo">' + L.join('') + '</ul>' : '<p class="muted">Rien d’urgent : aucune action ouverte prioritaire, aucune alerte calculée, aucune proposition en attente.</p>') + '<p class="more"><a class="arrow-link" href="' + wsHref(ch, 'actions') + '">Toutes les actions ' + ic('arrow', 16) + '</a></p></section>';
 }
 function apReprise(ch) {
   const lo = state.lastObj && state.lastObj[ch.id], it = resumeItems(ch);
@@ -2975,7 +3317,7 @@ function apReprise(ch) {
 }
 function apCdt(ch) {
   const rv = lastRevue(ch.id), age = rv ? revueAge(rv, ch.id) : 0, mode = iaMode();
-  return '<section class="wpanel wpanel--ia apb apb--cdt" aria-labelledby="ap-4"><p class="eyebrow mono">✧ Second CDT · ' + (mode === 'sim' ? 'Simulation — règles locales' : mode === 'off' ? 'Désactivé' : iaLabel()) + '</p><h2 id="ap-4">Le regard du second CDT</h2>' +
+  return '<section class="wpanel wpanel--ia apb apb--cdt" aria-labelledby="ap-4"><p class="eyebrow mono">✧ Second CDT · ' + (mode === 'sim' ? 'Simulation — règles locales' : mode === 'off' ? 'Désactivé' : iaLabel()) + '</p><h2 id="ap-4">Second CDT</h2>' +
     (rv ? '<p class="revue__d mono">Dernière revue : ' + fmtDT(rv.createdAt) + ' · ' + ago(rv.createdAt.slice(0, 10)) + ' ' + simTag() + '</p>' + (age ? '<p class="revue__old" role="status"><span aria-hidden="true">' + ic('alert', 16) + '</span> <strong>Revue ancienne :</strong> ' + age + ' modification' + (age > 1 ? 's' : '') + ' du dossier depuis.</p>' : '<p class="muted">À jour par rapport aux données du dossier.</p>') +
       (rv.items.length ? '<ol class="revue__l">' + rv.items.slice(0, 3).map(i => '<li><a href="' + wsHref(ch, 'aujourdhui').replace(/\/?$/, '') + '/' + i.href + '">' + esc(i.titre) + '</a><span>' + esc(i.pourquoi) + '</span></li>').join('') + '</ol>' : '')
       : '<p class="muted">Aucune revue pour ce dossier. Une revue ne se lance qu’à votre demande, jamais à l’ouverture de la page.</p>') +
@@ -2983,13 +3325,15 @@ function apCdt(ch) {
 }
 function apNouveau(ch) {
   const T = trHeads(ch.id).slice(0, 3);
-  return '<section class="wpanel apb apb--new" aria-labelledby="ap-5"><h2 id="ap-5">Quoi de nouveau ?</h2>' + composer(ch, true) +
+  return '<section class="wpanel apb apb--new" aria-labelledby="ap-5"><h2 id="ap-5">Transmission rapide</h2>' + composer(ch, true) +
     (T.length ? '<h3 class="apb__h3">Dernières transmissions</h3><ul class="trl trl--s">' + T.map(t => trRow(ch, t, true)).join('') + '</ul><p class="more"><a class="arrow-link" href="' + wsHref(ch, 'connaissance') + '">Toutes les transmissions ' + ic('arrow', 16) + '</a></p>' : '') + '</section>';
 }
+let WS_APVIS = null; /* graphique intégré de l'Aperçu (lot 4, composant partagé avec Visualisations) */
 function pageAujourdhui() {
   const ch = active();
-  return pageHead(esc(ch.code || 'DOSSIER') + ' / APERÇU', esc(ch.nom), '', linkBtn('Ouvrir un outil', '#/atelier?ch=' + ch.id, { cls: 'btn--quiet', icon: 'atelier' })) +
-    '<div class="wlayout aplayout"><div class="wstack">' + apSituation(ch) + apPriorites(ch) + apReprise(ch) + '</div><div class="wstack">' + apCdt(ch) + apNouveau(ch) + '</div></div>';
+  /* Mission 2.2 (APE-01, V3) : indicateurs de la phase en tête ; à gauche, ce qui se traite (priorités, transmission rapide, reprise) ; à droite, la situation et le second CDT. */
+  return apSituation(ch, true) +
+    '<div class="wlayout aplayout"><div class="wstack">' + apPriorites(ch) + apNouveau(ch) + apReprise(ch) + '</div><div class="wstack">' + (WS_APVIS ? WS_APVIS(ch) : '') + apSituation(ch) + apCdt(ch) + '<p class="ap-tool">' + linkBtn('Ouvrir un outil', '#/atelier?ch=' + ch.id, { cls: 'btn--quiet btn--sm', icon: 'atelier' }) + '</p></div></div>';
 }
 
 /* ---------- CONNAISSANCE : transmissions, registre, documents ---------- */
@@ -3079,20 +3423,32 @@ function pageDocuments() {
 
 /* ---------- SUJETS ---------- */
 /* M2-7 — sujets : état (dont « Non renseigné » pour les sujets antérieurs à v5) et blocage indépendants, recherche, filtres. */
-ui.kf.suj = { etat: 'all', bloq: 'all', q: '', tab: {} };
+ui.kf.suj = { etat: 'all', bloq: 'all', q: '', tab: {}, grp: 'priorite' };
+/* Mission 2.2 (PRE-01) : regroupements des sujets. La priorité et le thème (D1, lot 5) s'ajoutent à cette table. */
+const SUJ_GRP = {
+  /* D1 : priorité (défaut) et thème ; les sujets traités forment un groupe à part, replié par défaut */
+  priorite: { l: 'Priorité', of: sj => sj.etat === 'traite' ? 'traite' : sj.priorite || 'nr', keys: () => Object.keys(SU_PRIO).concat('nr', 'traite'), lab: k => k === 'nr' ? 'Priorité non renseignée' : k === 'traite' ? 'Traités' : k, open: k => k !== 'traite' },
+  theme: { l: 'Thème', of: sj => sj.etat === 'traite' ? 'traite' : sj.theme || 'nr', keys: L => [...new Set(L.filter(s => s.theme && s.etat !== 'traite').map(s => s.theme))].sort((a, b) => a.localeCompare(b, 'fr')).concat('nr', 'traite'), lab: k => k === 'nr' ? 'Thème non renseigné' : k === 'traite' ? 'Traités' : k, open: k => k !== 'traite' },
+  etat: { l: 'État', of: sj => sj.etat || 'nr', keys: () => Object.keys(SU_ETAT).concat('nr'), lab: k => k === 'nr' ? 'Non renseigné' : SU_ETAT[k], open: k => k !== 'traite' },
+  bloq: { l: 'Blocage', of: sj => sj.bloquant === true ? 'oui' : sj.bloquant === false ? 'non' : 'nr', keys: () => ['oui', 'non', 'nr'], lab: k => ({ oui: 'Bloquants', non: 'Non bloquants', nr: 'Blocage non renseigné' })[k], open: () => true }
+};
 const suEtatBadge = sj => stBadge(suEtatLabel(sj), sj.etat === 'traite' ? 'ok' : sj.etat === 'a_arbitrer' ? 'warn' : sj.etat ? 'n' : 'off');
 function sujetListHtml(ch) {
   const f = ui.kf.suj, q = f.q.trim().toLowerCase(), cnt = (sj, t) => itemsOfSujet(sj.id, t).length;
   const L = sujetsActifs(ch.id).filter(sj => (f.etat === 'all' || (f.etat === 'nr' ? !sj.etat : sj.etat === f.etat)) && (f.bloq === 'all' || (f.bloq === 'oui') === (sj.bloquant === true)) && (!q || (sj.titre + ' ' + (sj.description || '')).toLowerCase().indexOf(q) >= 0));
   if (!L.length) return '<p class="muted">Aucun sujet ne correspond à ces filtres.</p>';
-  return '<ul class="sjl">' + L.map(sj => '<li class="sjl__i"><div><h2><a href="' + wsHref(ch, 'sujets') + '/' + sj.id + '">' + esc(sj.titre) + '</a></h2><p class="sjl__st">' + suEtatBadge(sj) + (sj.bloquant ? ' ' + stBadge('Bloquant', 'warn') : sj.bloquant == null ? ' <span class="muted">· blocage non renseigné</span>' : '') + (sj.closedAt ? ' <span class="muted mono">clos le ' + fmtDT(sj.closedAt) + '</span>' : '') + '</p>' + (sj.description ? '<p class="muted">' + esc(sj.description) + '</p>' : '') + '</div><dl class="sjl__c mono"><div><dt>actions</dt><dd>' + cnt(sj, 'act') + '</dd></div><div><dt>risques</dt><dd>' + cnt(sj, 'risque') + '</dd></div><div><dt>inconnues</dt><dd>' + cnt(sj, 'inc') + '</dd></div><div><dt>hypothèses</dt><dd>' + cnt(sj, 'hyp') + '</dd></div><div><dt>faits</dt><dd>' + cnt(sj, 'con') + '</dd></div></dl></li>').join('') + '</ul>';
+  const M = SUJ_GRP[f.grp] || SUJ_GRP.etat, gk = 'suj:' + ch.id + ':' + (SUJ_GRP[f.grp] ? f.grp : 'etat') + ':';
+  const item = sj => { const n = ['act', 'risque', 'inc', 'hyp', 'con'].map(t => [t, cnt(sj, t)]).filter(x => x[1]);
+    return '<li class="sjl__i"><div><h2><a href="' + wsHref(ch, 'sujets') + '/' + sj.id + '">' + esc(sj.titre) + '</a></h2><p class="sjl__st">' + (sj.priorite ? '<span class="pri pri--' + sj.priorite + ' mono">' + sj.priorite + '</span> ' : '') + suEtatBadge(sj) + (sj.theme && f.grp !== 'theme' ? ' <span class="muted">· ' + esc(sj.theme) + '</span>' : '') + (sj.bloquant ? ' ' + stBadge('Bloquant', 'warn') : sj.bloquant == null ? ' <span class="muted">· blocage non renseigné</span>' : '') + (sj.closedAt ? ' <span class="muted mono">clos le ' + fmtDT(sj.closedAt) + '</span>' : '') + (sj.description ? ' <span class="muted">· ' + esc(sj.description) + '</span>' : '') + '</p>' + (n.length ? '<p class="sjl__n mono">' + n.map(x => x[1] + ' ' + ({ act: 'action', risque: 'risque', inc: 'inconnue', hyp: 'hypothèse', con: 'fait' })[x[0]] + (x[1] > 1 ? 's' : '')).join(' · ') + '</p>' : '') + '</div><a class="crow__go" href="' + wsHref(ch, 'sujets') + '/' + sj.id + '" aria-hidden="true" tabindex="-1">›</a></li>'; };
+  return M.keys(L).map(k => { const G = L.filter(sj => M.of(sj) === k); if (!G.length) return ''; const b = G.filter(sj => sj.bloquant === true).length;
+    return '<details class="grp sjg" data-grp="' + esc(gk + k) + '"' + grpOpen(gk + k, M.open(k) || !!f.q.trim()) + '><summary class="tgroup__h"><span>' + esc(M.lab(k)) + ' · ' + G.length + '</span>' + (b && f.grp !== 'bloq' ? ' <span class="sjg__al">⚠ ' + b + ' bloquant' + (b > 1 ? 's' : '') + '</span>' : '') + '</summary><ul class="sjl">' + G.map(item).join('') + '</ul></details>'; }).join('');
 }
 function pageSujets() {
   const ch = active(), s = kseg(), S = sujetsActifs(ch.id), f = ui.kf.suj;
   if (s[3]) { const sj = kGet('suj', s[3]); if (sj && sj.chantierId === ch.id) return sujetDetail(ch, sj); }
   const nE = k => S.filter(x => k === 'nr' ? !x.etat : x.etat === k).length;
   return pageHead(esc(ch.code) + ' / SUJETS', 'Sujets de travail', 'Un sujet regroupe ce qui se rapporte à une même question de travail, sans copier les informations : un élément peut appartenir à plusieurs sujets.', btn('Nouveau sujet', 'k-suj-new', { cls: 'btn--primary', icon: 'plus' })) +
-    (S.length ? '<div class="toolbar"><div class="field field--search"><label for="suj-q" class="sr-only">Rechercher un sujet</label><div class="input">' + ic('search', 20) + '<input id="suj-q" type="search" data-input="k-suj-q" placeholder="Rechercher un sujet" value="' + esc(f.q) + '" autocomplete="off"></div></div></div>' +
+    (S.length ? '<div class="toolbar sjtools"><div class="field field--search"><label for="suj-q" class="sr-only">Rechercher un sujet</label><div class="input">' + ic('search', 20) + '<input id="suj-q" type="search" data-input="k-suj-q" placeholder="Rechercher un sujet" value="' + esc(f.q) + '" autocomplete="off"></div></div><label class="sjtools__g"><span class="sr-only">Regrouper par</span><select data-change="k-suj-grp" aria-label="Regrouper les sujets par">' + Object.keys(SUJ_GRP).map(k => '<option value="' + k + '"' + (f.grp === k ? ' selected' : '') + '>' + SUJ_GRP[k].l + '</option>').join('') + '</select></label>' + btn('Tout replier', 'grp-all', { cls: 'btn--sm btn--quiet', data: 'data-v="0"' }) + btn('Tout déplier', 'grp-all', { cls: 'btn--sm btn--quiet', data: 'data-v="1"' }) + '</div>' +
       '<div class="filters">' + filterChips('suj.etat', [['all', 'Tous · ' + S.length]].concat(Object.keys(SU_ETAT).map(k => [k, SU_ETAT[k] + ' · ' + nE(k)]), nE('nr') ? [['nr', 'Non renseigné · ' + nE('nr')]] : []), f.etat, 'État') + filterChips('suj.bloq', [['all', 'Bloquants ou non'], ['oui', 'Bloquants · ' + S.filter(x => x.bloquant === true).length]], f.bloq, 'Blocage') + '</div>' +
       '<div id="suj-list">' + sujetListHtml(ch) + '</div>' : empty('Aucun sujet', 'Les sujets apparaissent quand le second CDT en propose un que vous retenez, ou quand vous en créez un.', btn('Nouveau sujet', 'k-suj-new', { cls: 'btn--primary', icon: 'plus' }))) +
     (kOf('suj', ch.id).some(x => x.archivedAt) ? '<details class="src"><summary>Sujets archivés ou fusionnés <span class="mono muted">(' + kOf('suj', ch.id).filter(x => x.archivedAt).length + ')</span></summary><ul class="plain">' + kOf('suj', ch.id).filter(x => x.archivedAt).map(x => '<li>' + esc(x.titre) + (x.mergedIntoId ? ' <span class="muted">fusionné dans « ' + esc((kGet('suj', x.mergedIntoId) || {}).titre || '') + ' »</span>' : '') + ' ' + (x.mergedIntoId ? '' : btn('Restaurer', 'k-suj-restore', { cls: 'btn--sm btn--quiet', data: 'data-id="' + x.id + '"' })) + '</li>').join('') + '</ul></details>' : '');
@@ -3110,6 +3466,8 @@ function sujetDetail(ch, sj) {
   else if (tab === 'risques') body = sec(1, 'Risques', ris, r => '<li><a href="' + wsHref(ch, 'risques') + '/' + r.id + '">' + esc(r.lib) + '</a> ' + critBadge(r) + ' ' + stBadge(RI_ETAT[rEtat(r)], 'n') + '</li>', 'Aucun risque rattaché.');
   else if (tab === 'echanges') body = sec(1, 'Séances de travail', sea, x => '<li>' + fmtDT(x.createdAt) + ' ' + simTag() + ' <a href="' + wsHref(ch, 'cdt') + '/s/' + x.id + '">' + esc(x.titre) + '</a> <span class="muted">· ' + x.messages.length + ' message' + (x.messages.length > 1 ? 's' : '') + '</span></li>', 'Aucune séance sur ce sujet. « Faire avancer ce sujet » en ouvre une, à votre demande.') + sec(2, 'Analyses', ana, a => '<li>' + fmtDT(a.createdAt) + ' ' + simTag() + ' <a href="' + wsHref(ch, 'cdt') + '/a/' + a.id + '">Ouvrir</a></li>', 'Aucune analyse liée.');
   else body = '<div class="sjstate"><label class="field"><span class="field__l">État</span><select data-change="k-suj-etat" data-id="' + sj.id + '"' + (clos ? ' disabled' : '') + '>' + (sj.etat ? '' : '<option value="" selected>Non renseigné</option>') + Object.keys(SU_ETAT).filter(k => k !== 'traite' || clos).map(k => '<option value="' + k + '"' + (sj.etat === k ? ' selected' : '') + '>' + SU_ETAT[k] + '</option>').join('') + '</select></label>' +
+      '<label class="field"><span class="field__l">Priorité</span><select data-change="k-suj-prio" data-id="' + sj.id + '"><option value=""' + (sj.priorite ? '' : ' selected') + '>Non renseignée</option>' + Object.keys(SU_PRIO).map(k => '<option value="' + k + '"' + (sj.priorite === k ? ' selected' : '') + '>' + SU_PRIO[k] + '</option>').join('') + '</select></label>' +
+      '<label class="field"><span class="field__l">Thème</span><input type="text" maxlength="80" list="suj-themes" data-change="k-suj-theme" data-id="' + sj.id + '" value="' + esc(sj.theme || '') + '" placeholder="Non renseigné"></label><datalist id="suj-themes">' + [...new Set(kOf('suj', ch.id).map(x => x.theme).filter(Boolean))].map(t => '<option value="' + esc(t) + '">').join('') + '</datalist>' +
       '<button type="button" class="btn btn--sm' + (sj.bloquant ? ' btn--warn' : '') + '" data-action="k-suj-bloq" data-id="' + sj.id + '" aria-pressed="' + (sj.bloquant === true) + '">' + (sj.bloquant ? 'Bloquant' : sj.bloquant == null ? 'Blocage non renseigné' : 'Non bloquant') + '</button><span class="hint">Le blocage est indépendant de l’état.</span></div>' +
     '<div class="two">' + sec(1, 'Faits', con, c => '<li>' + esc(c.libelle) + ' ' + valTxt(c) + ' ' + stBadge(CO_STATUT[c.statut], koStatKind(c.statut)) + '</li>', 'Aucun fait rattaché.') + sec(2, 'Hypothèses', hyp, h => '<li>' + esc(h.libelle) + ' ' + stBadge(HY_STATUT[h.statut], koStatKind(h.statut)) + '</li>', 'Aucune hypothèse rattachée.') +
     sec(3, 'Inconnues', inc, i => '<li>' + esc(i.question) + ' ' + stBadge(IN_STATUT[i.statut], koStatKind(i.statut)) + '</li>', 'Aucune inconnue rattachée.') + sec(4, 'Décisions', dec, d => '<li>' + esc(d.titre) + ' ' + stBadge(DE_STATUT[d.statut], koStatKind(d.statut)) + '</li>', 'Aucune décision rattachée.') + sec(5, 'Documents', doc, d => '<li>' + esc(d.nom) + '</li>', 'Aucun document rattaché.') + '</div>';
@@ -3131,7 +3489,7 @@ function pageKreg() {
    ===================================================================== */
 const critBadge = r => { const c = rCrit(r); if (c == null) return '<span class="lvl lvl--na"><span aria-hidden="true">□</span> Non évaluée</span>'; const l = riskLevel(c); return '<span class="lvl lvl--' + l[1] + '"><span aria-hidden="true">' + l[2] + '</span> ' + l[0] + ' <span class="mono">' + r.g + '×' + r.p + '=' + c + '</span></span>'; };
 const priBadge = p => '<span class="pri pri--' + p + ' mono" title="' + AC_PRIO[p] + '">' + p + '</span>';
-const actStatBadges = a => { const i = actInfo(a); return stBadge(AC_ETAT[a.etat], a.etat === 'terminee' ? 'ok' : a.etat === 'annulee' ? 'off' : a.etat === 'en_cours' ? 'ia0' : 'n') + (i.blocked ? ' ' + stBadge('Bloquée', 'warn') : '') + (i.late ? ' ' + stBadge('En retard · ' + i.retardJ + ' j', 'warn') : '') + (i.cancelled.length ? ' ' + stBadge('Revue requise', 'warn') : ''); };
+const actStatBadges = a => { const i = actInfo(a); return stBadge(AC_ETAT[a.etat], a.etat === 'terminee' ? 'ok' : a.etat === 'annulee' ? 'off' : a.etat === 'en_cours' ? 'ia0' : 'n') + (i.blocked ? ' ' + stBadge('Bloquée', 'warn') : '') + (i.late ? ' ' + stBadge(i.retardJ > 0 ? 'En retard · ' + i.retardJ + ' j' : 'Échéance dépassée', 'warn') : '') + (i.cancelled.length ? ' ' + stBadge('Revue requise', 'warn') : ''); };
 
 /* ---------- ACTIONS ---------- */
 function pageActions() {
@@ -3170,7 +3528,7 @@ function actionFiche(ch, a) {
   const rev = i.cancelled.map(d => '<p class="banner banner--warn" role="status">' + ic('alert', 18) + '<span>Le prérequis « <strong>' + esc(d.titre) + '</strong> » a été annulé. Cette action <strong>n’est pas débloquée</strong> pour autant. ' + btn('Maintenir la dépendance', 'k-dep-keep', { cls: 'btn--sm', data: 'data-a="' + a.id + '" data-d="' + d.id + '"' }) + btn('Retirer la dépendance', 'k-dep-rm', { cls: 'btn--sm btn--quiet', data: 'data-a="' + a.id + '" data-d="' + d.id + '"' }) + '</span></p>').join('');
   return pageHead(esc(ch.code) + ' / ACTION', esc(a.titre), actStatBadges(a) + ' ' + priBadge(a.priorite) + ' <span class="muted">' + AC_PRIO[a.priorite] + '</span>', '<a class="btn btn--quiet" href="' + wsHref(ch, 'actions') + '">' + ic('back', 18) + '<span>Toutes les actions</span></a>' + btn('Modifier', 'k-act-edit', { data: 'data-id="' + a.id + '"', icon: 'edit' }) + (isOpenAct(a) ? btn('Clôturer…', 'k-act-close', { cls: 'btn--primary', data: 'data-id="' + a.id + '"', icon: 'check' }) : btn('Rouvrir', 'k-act-state', { data: 'data-id="' + a.id + '" data-v="a_realiser"' }))) + rev +
     '<div class="two"><div><section class="block" aria-labelledby="af-1"><h2 id="af-1" class="block__title"><span class="mono">1</span>Pourquoi et pour quoi</h2><dl class="dl dl--col"><div><dt>Raison</dt><dd>' + (a.raison ? esc(a.raison) : '<span class="muted">Non renseignée</span>') + '</dd></div><div><dt>Impact attendu' + (a.priorite === 'P0' ? ' (ce qui est bloqué)' : '') + '</dt><dd>' + (a.impact ? esc(a.impact) : '<span class="muted">Non renseigné</span>') + '</dd></div>' + (down.length ? '<div><dt>Débloque</dt><dd>' + down.map(d => '<a href="' + wsHref(ch, 'actions') + '/' + d.id + '">' + esc(d.titre) + '</a>').join(', ') + '</dd></div>' : '') + (a.blocageManuel ? '<div><dt>Blocage manuel</dt><dd>' + esc(a.blocageManuel) + '</dd></div>' : '') + '</dl></section>' +
-    '<section class="block" aria-labelledby="af-2"><h2 id="af-2" class="block__title"><span class="mono">2</span>Qui, quand</h2><dl class="dl dl--col"><div><dt>Responsable</dt><dd>' + (a.responsable ? esc(a.responsable) : '<span class="muted">Non renseigné</span>') + '</dd></div><div><dt>Interlocuteur</dt><dd>' + (a.interlocuteur ? esc(a.interlocuteur) : '<span class="muted">Non renseigné</span>') + '</dd></div><div><dt>Échéance</dt><dd>' + (a.echeance ? '<span class="mono">' + fmtDW(a.echeance) + '</span>' + (i.late ? ' ' + stBadge('Dépassée de ' + i.retardJ + ' j ouvré' + (i.retardJ > 1 ? 's' : ''), 'warn') : '') : '<span class="muted">Sans échéance</span>') + '</dd></div></dl>' + (isOpenAct(a) ? '<p class="steps-b">' + (a.etat !== 'en_cours' ? btn('Démarrer', 'k-act-state', { cls: 'btn--sm', data: 'data-id="' + a.id + '" data-v="en_cours"' }) : '') + (a.etat !== 'en_attente' ? btn('Mettre en attente', 'k-act-state', { cls: 'btn--sm btn--quiet', data: 'data-id="' + a.id + '" data-v="en_attente"' }) : '') + btn('Annuler l’action', 'k-act-state', { cls: 'btn--sm btn--quiet', data: 'data-id="' + a.id + '" data-v="annulee"' }) + '</p>' : '') + '</section></div>' +
+    '<section class="block" aria-labelledby="af-2"><h2 id="af-2" class="block__title"><span class="mono">2</span>Qui, quand</h2><dl class="dl dl--col"><div><dt>Responsable</dt><dd>' + (a.responsable ? esc(a.responsable) : '<span class="muted">Non renseigné</span>') + '</dd></div><div><dt>Interlocuteur</dt><dd>' + (a.interlocuteur ? esc(a.interlocuteur) : '<span class="muted">Non renseigné</span>') + '</dd></div><div><dt>Échéance</dt><dd>' + (a.echeance ? '<span class="mono">' + fmtDW(a.echeance) + '</span>' + (i.late ? ' ' + stBadge(i.retardJ > 0 ? 'Dépassée de ' + retardTxt(i) : 'Échéance dépassée, aucun jour ouvré écoulé', 'warn') : '') : '<span class="muted">Sans échéance</span>') + '</dd></div></dl>' + (isOpenAct(a) ? '<p class="steps-b">' + (a.etat !== 'en_cours' ? btn('Démarrer', 'k-act-state', { cls: 'btn--sm', data: 'data-id="' + a.id + '" data-v="en_cours"' }) : '') + (a.etat !== 'en_attente' ? btn('Mettre en attente', 'k-act-state', { cls: 'btn--sm btn--quiet', data: 'data-id="' + a.id + '" data-v="en_attente"' }) : '') + btn('Annuler l’action', 'k-act-state', { cls: 'btn--sm btn--quiet', data: 'data-id="' + a.id + '" data-v="annulee"' }) + '</p>' : '') + '</section></div>' +
     '<div><section class="block" aria-labelledby="af-3"><h2 id="af-3" class="block__title"><span class="mono">3</span>Dépend de</h2>' + (deps.length ? '<ul class="deps">' + deps.map(d => '<li class="deps__i' + (d.etat === 'terminee' ? ' deps__i--ok' : '') + '"><a href="' + wsHref(ch, 'actions') + '/' + d.id + '">' + esc(d.titre) + '</a> ' + stBadge(AC_ETAT[d.etat], d.etat === 'terminee' ? 'ok' : d.etat === 'annulee' ? 'off' : 'n') + '<button type="button" class="icon-btn" data-action="k-dep-rm" data-a="' + a.id + '" data-d="' + d.id + '" aria-label="Retirer le prérequis ' + esc(d.titre) + '">' + ic('x', 18) + '</button></li>').join('') + '</ul>' : '<p class="muted">Aucun prérequis : cette action peut démarrer quand vous voulez.</p>') + (others.length ? '<form class="addrow addrow--s" data-form="k-dep-add"><input type="hidden" name="a" value="' + a.id + '">' + selectField('da-s', 'pre', 'Ajouter un prérequis', others.map(x => [x.id, x.titre]), others[0].id) + '<button type="submit" class="btn btn--sm">' + ic('plus', 16) + '<span>Ajouter</span></button></form><p class="hint">Les actions qui créeraient un cycle ne sont pas proposées. Un prérequis terminé ne vaut pas validation technique du résultat.</p>' : '') + '</section>' +
     '<section class="block" aria-labelledby="af-4"><h2 id="af-4" class="block__title"><span class="mono">4</span>Liens</h2><dl class="dl dl--col"><div><dt>Sujets</dt><dd>' + sujetChips('act', a.id, ch.id, true) + '</dd></div><div><dt>Traite</dt><dd>' + (risks.length || incs.length ? risks.map(r => '<a href="' + wsHref(ch, 'risques') + '/' + r.id + '">' + esc(r.lib) + '</a>').concat(incs.map(x => 'inconnue : ' + esc(x.question.slice(0, 80)) + (x.statut === 'resolue' ? ' (résolue)' : ' (ouverte)'))).join('<br>') : '<span class="muted">Aucun risque ni aucune inconnue liés</span>') + '</dd></div></dl><p>' + btn('Lier un risque ou une inconnue', 'k-act-link', { cls: 'btn--sm btn--quiet', data: 'data-id="' + a.id + '"', icon: 'link' }) + '</p></section></div></div>' +
     (a.etat === 'terminee' || a.etat === 'annulee' || res.length ? '<section class="block" aria-labelledby="af-5"><h2 id="af-5" class="block__title"><span class="mono">5</span>Résultat</h2>' + (res.length ? res.map(t => '<blockquote class="src__q">' + esc(t.texteOriginal) + '</blockquote><p class="src__m mono">' + fmtDT(t.createdAt) + ' · <a href="' + wsHref(ch, 'connaissance') + '/t/' + t.id + '">ouvrir dans les transmissions</a></p>').join('') : '<p class="muted">Clôturée sans résultat détaillé.</p>') + '</section>' : '') +
@@ -3228,12 +3586,13 @@ function pageCdt() {
   const ch = active(), s = kseg(), sub = s[3] || 'analyses';
   if (sub === 'a') return analyseDetail(ch, s[4]);
   if (sub === 's' && s[4]) return seanceDetail(ch, s[4]);
-  const np = nbPend(ch.id), tabs = [['analyses', 'Analyses'], ['arbitrage', 'À arbitrer' + (np ? ' · ' + np : '')], ['seances', 'Séances'], ['revue', 'Revue'], ['config', 'Configuration']];
+  /* Mission 2.2 (CDT-01, C7) : Revue, Échanges, Propositions, Historique ; adresses inchangées ; Configuration en lien de pied. */
+  const np = nbPend(ch.id), tabs = [['revue', 'Revue'], ['seances', 'Échanges'], ['arbitrage', 'Propositions' + (np ? ' · ' + np : '')], ['analyses', 'Historique']];
   let body;
   if (sub === 'arbitrage') body = arbitrageHtml(ch); else if (sub === 'seances') body = seancesHtml(ch); else if (sub === 'revue') body = revueTab(ch); else if (sub === 'config') body = configHtml(ch); else body = analysesHtml(ch);
-  return pageHead(esc(ch.code) + ' / SECOND CDT', 'Second CDT', 'Un second conducteur de travaux, aveugle au chantier : il ne sait que ce que vous lui transmettez. Il challenge, relie, propose. Vous décidez.', '') +
+  return pageHead(esc(ch.code) + ' / SECOND CDT', 'Second CDT', 'Un second conducteur de travaux, aveugle au chantier : il ne sait que ce que vous lui transmettez. Il challenge, relie, propose. Vous décidez.', btn('Réduire en panneau', 'cdt-reduce', { cls: 'btn--sm btn--quiet' })) +
     '<p class="sim-note sim-note--state">' + (iaMode() === 'sim' ? provTag('sim') : iaMode() === 'off' ? stBadge('Second CDT désactivé', 'off') : provTag('ia', 'RÉEL')) + '<span>' + (iaMode() === 'off' ? 'Le second CDT est désactivé : rien n’est envoyé, rien n’est analysé. Vos notes restent consultables.' : iaMode() === 'sim' ? '<strong>Mode simulation.</strong> Des règles locales imitent le format d’une analyse pour tester les parcours. Ce n’est pas une analyse réelle, et aucun résultat ne doit être pris pour tel.' : 'Mode réel.') + '</span></p>' +
-    '<div class="tabs tabs--nav" role="navigation" aria-label="Sections du second CDT">' + tabs.map(t => '<a class="tabs__t" href="' + wsHref(ch, 'cdt') + (t[0] === 'analyses' ? '' : '/' + t[0]) + '"' + (t[0] === sub ? ' aria-current="page"' : '') + '>' + t[1] + '</a>').join('') + '</div>' + body;
+    '<div class="tabs tabs--nav" role="navigation" aria-label="Sections du second CDT">' + tabs.map(t => '<a class="tabs__t" href="' + wsHref(ch, 'cdt') + (t[0] === 'analyses' ? '' : '/' + t[0]) + '"' + (t[0] === sub ? ' aria-current="page"' : '') + '>' + t[1] + '</a>').join('') + '</div>' + body + '<p class="cdt-foot"><a class="cdt-config" href="' + wsHref(ch, 'cdt') + '/config"' + (sub === 'config' ? ' aria-current="page"' : '') + '>Configuration du second CDT ›</a></p>';
 }
 function analysesHtml(ch) {
   const L = K().ana.filter(a => a.chantierId === ch.id && a.type !== 'revue').sort((a, b) => a.createdAt < b.createdAt ? 1 : -1);
@@ -3286,6 +3645,94 @@ function configHtml(ch) {
     '<section class="block" aria-labelledby="cf-s"><h2 id="cf-s" class="block__title">État et limites</h2><dl class="dl dl--col"><div><dt>Réseau</dt><dd>' + (on ? 'En ligne' : 'Hors ligne : saisie et consultation restent disponibles') + '</dd></div><div><dt>Secrets</dt><dd>Aucune clé n’est stockée ni affichée par cette application.</dd></div><div><dt>Appels automatiques</dt><dd>Aucun. L’ouverture de l’accueil, du dossier ou d’une revue n’appelle rien.</dd></div><div><dt>Documents</dt><dd>Référencés seulement : le second CDT n’en lit aucun.</dd></div></dl>' + (m === 'sim' ? '<label class="check check--inline"><input type="checkbox" data-change="k-ia-fail"' + (K().ia.fail ? ' checked' : '') + '><span class="check__box" aria-hidden="true">' + ic('check', 16) + '</span><span>Simuler une panne (pour essayer le parcours d’échec : la note reste conservée, réessai possible)</span></label>' : '') + '</section>';
 }
 
+/* ============================================================
+   Mission 2.2 — lot 4 (VIS-01) : Visualisations fondées sur les données existantes.
+   Un seul composant de graphique (SVG natif, sans dépendance), partagé par l'espace Visualisations,
+   l'Aperçu et Exécution › Production. Aucune position, quantité, cadence, date ou valeur financière
+   n'est inventée : une donnée manquante produit un état vide qui dit ce qui manque et où le saisir.
+   Les unités ne sont jamais additionnées : un graphique par activité.
+   ============================================================ */
+const DIFF = 'Différé — mission ultérieure';
+const VIS_BIG = {}; /* contenu des graphiques, pour « Agrandir » (rendu seulement, rien n'est écrit) */
+const visEmpty = (t, why, link) => '<div class="vempty"><p class="vempty__t">' + t + '</p><p class="muted">' + why + '</p>' + (link || '') + '</div>';
+const visDiff = (t, why, link) => '<section class="wpanel vdiff"><p class="nd-tag mono">' + DIFF + '</p><p><strong>' + t + '</strong></p><p class="muted">' + why + '</p>' + (link || '') + '</section>';
+
+/* Graphique en lignes. o = { id, title, unit, xN (nombre de pas), xLab: [[i, texte]], yMax, series: [{ l, cls, pts: [[i, v]] }], src, rows: [en-têtes, ...lignes], compact } */
+function vChart(o) {
+  const W = o.compact ? 520 : 960, H = o.compact ? 170 : 260, L = 46, R = 12, T = 10, Bm = 26, iw = W - L - R, ih = H - T - Bm;
+  const X = i => L + (o.xN > 0 ? i / o.xN : 0) * iw, Y = v => T + ih - (o.yMax > 0 ? Math.min(1, v / o.yMax) : 0) * ih, f = n => Math.round(n * 10) / 10;
+  let g = '<line class="vc__ax" x1="' + L + '" y1="' + (T + ih) + '" x2="' + (W - R) + '" y2="' + (T + ih) + '"/>';
+  [0, .5, 1].forEach(k => { const v = o.yMax * k, y = f(Y(v)); g += '<line class="vc__grid" x1="' + L + '" y1="' + y + '" x2="' + (W - R) + '" y2="' + y + '"/><text class="vc__t" x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + nf(v, v && v < 10 ? 1 : 0) + '</text>'; });
+  (o.xLab || []).forEach(x => { g += '<text class="vc__t" x="' + f(X(x[0])) + '" y="' + (H - 6) + '" text-anchor="' + (x[0] === 0 ? 'start' : x[0] >= o.xN ? 'end' : 'middle') + '">' + esc(x[1]) + '</text>'; });
+  o.series.forEach(s => { if (!s.pts.length) return; g += '<polyline class="vc__l vc__l--' + s.cls + '" points="' + s.pts.map(p => f(X(p[0])) + ',' + f(Y(p[1]))).join(' ') + '"/>'; if (s.pts.length === 1) g += '<circle class="vc__d vc__d--' + s.cls + '" cx="' + f(X(s.pts[0][0])) + '" cy="' + f(Y(s.pts[0][1])) + '" r="3"/>'; });
+  const legend = '<ul class="vc__lg">' + o.series.map(s => '<li><span class="vc__sw vc__sw--' + s.cls + '" aria-hidden="true"></span>' + esc(s.l) + '</li>').join('') + '<li class="mono muted">unité : ' + esc(o.unit) + '</li></ul>';
+  const table = o.rows ? '<details class="vc__data"><summary>Données du graphique</summary><table class="table vc__tb"><thead><tr>' + o.rows[0].map(h => '<th scope="col">' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + o.rows.slice(1).map(r => '<tr>' + r.map((c, i) => i ? '<td class="mono">' + c + '</td>' : '<th scope="row">' + c + '</th>').join('') + '</tr>').join('') + '</tbody></table></details>' : '';
+  const fig = '<figure class="vc' + (o.compact ? ' vc--c' : '') + '" data-vis="' + esc(o.id) + '"><figcaption class="vc__h"><span class="vc__ti">' + esc(o.title) + '</span>' + btn('Agrandir', 'vis-big', { cls: 'btn--sm btn--quiet', data: 'data-id="' + esc(o.id) + '"' }) + '</figcaption><svg class="vc__svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.title + ' (' + o.unit + ')') + '">' + g + '</svg>' + legend + '<p class="vc__src mono">Source : ' + o.src + '</p>' + table + '</figure>';
+  VIS_BIG[o.id] = { t: o.title, h: fig.replace(' vc--c', '').replace(/<button[^>]*data-action="vis-big"[^>]*>[\s\S]*?<\/button>/, '') };
+  return fig;
+}
+
+/* Production d'une activité : réalisé cumulé (Journal) et prévu cumulé (cadence prévisionnelle × jours ouvrés, plafonné à la quantité). */
+function prodSeries(ch, st) {
+  const a = st.act, J = st.J, dPlan = workIndex(st.startKey, st.endPlan), xEnd = Math.max(dPlan, J.length ? workIndex(st.startKey, J[J.length - 1].date) : 0);
+  let c = 0; const real = J.map(e => { c += e.qty; return [Math.max(0, workIndex(st.startKey, e.date)), c]; });
+  /* même convention que stats() : prévu cumulé en fin de jour ouvré i = min(quantité, (i + 1) × cadence prévisionnelle) */
+  const cad = a.cadencePrev, planAt = i => Math.min(st.total, (i + 1) * cad);
+  const plan = [[0, planAt(0)], [dPlan, planAt(dPlan)]]; if (xEnd > dPlan) plan.push([xEnd, st.total]);
+  return { real, plan, xEnd, planAt };
+}
+function prodChart(ch, st, compact) {
+  const a = st.act, s = prodSeries(ch, st), u = a.unite || 'u';
+  const rows = [['Date', 'Réalisé cumulé (' + u + ')', 'Prévu cumulé (' + u + ')']].concat(st.J.map((e, i) => [fmtD(e.date), nf(s.real[i][1], 1), nf(s.planAt(s.real[i][0]), 1)]));
+  return vChart({ id: 'prod-' + ch.id + '-' + a.id, compact, title: a.nom + ' — réalisé et prévu cumulés', unit: u, xN: Math.max(1, s.xEnd), yMax: st.total || Math.max(1, st.cum),
+    xLab: [[0, fmtD(st.startKey)], [workIndex(st.startKey, st.endPlan), 'fin prévue de l’activité ' + fmtD(st.endPlan)]],
+    series: [{ l: 'Réalisé cumulé', cls: 'real', pts: s.real }, { l: 'Prévu cumulé', cls: 'plan', pts: s.plan }],
+    src: 'Journal de chantier (' + st.J.length + ' journée' + (st.J.length > 1 ? 's' : '') + ') ; prévisionnel : ' + nf(st.total, 0) + ' ' + esc(u) + ' à ' + nf(a.cadencePrev, 1) + ' ' + esc(u) + '/j', rows });
+}
+function visProduction(ch, compact) {
+  if (!acts(ch).length) return visEmpty('Aucune activité de production', 'Le graphique se construit à partir des activités du prévisionnel et des quantités saisies au Journal.', '<a class="btn btn--sm" href="#/c/' + ch.id + '/previsionnel">Prévisionnel ›</a>');
+  const S = siteStats(ch); if (!S) return visEmpty('Date de début non renseignée', 'Sans date de début, le prévu cumulé ne peut pas être placé dans le temps : aucune date n’est supposée.', '<a class="btn btn--sm" href="#/c/' + ch.id + '/dossier/marche">Renseigner le marché ›</a>');
+  return S.per.map(x => (x.st.J.length ? '' : '<p class="muted vc__note">' + esc(x.a.nom) + ' : aucune journée saisie, seul le prévu est tracé.</p>') + prodChart(ch, x.st, compact)).join('');
+}
+/* Planning : diagramme de Gantt du planning existant (prévu), et fin projetée quand une cadence est observée. */
+function visPlanning(ch) {
+  if (!planned(ch)) return visEmpty('Planning non établi', !acts(ch).length ? 'Aucune activité n’est définie.' : 'La date de début n’est pas renseignée : aucune date n’est supposée.', '<a class="btn btn--sm" href="#/c/' + ch.id + '/previsionnel/planning">Prévisionnel › Planning ›</a>');
+  const sp = schedule(ch), fe = forecastSchedule(ch), n = Math.max(sp.length, fe ? fe.length : 0), W = 960, L = 200, rh = 24, H = sp.rows.length * rh + 30, X = i => L + i / n * (W - L - 10), f = v => Math.round(v * 10) / 10;
+  let g = '';
+  sp.rows.forEach((r, i) => { const y = 6 + i * rh, q = fe && fe.map[r.t.id];
+    g += '<text class="vc__t vc__t--l" x="4" y="' + (y + 14) + '">' + esc(r.t.nom.length > 30 ? r.t.nom.slice(0, 29) + '…' : r.t.nom) + '</text><rect class="vg__b" x="' + f(X(r.start)) + '" y="' + (y + 3) + '" width="' + f(Math.max(2, X(r.end + 1) - X(r.start))) + '" height="12"/>';
+    if (q && (q.end !== r.end || q.start !== r.start)) g += '<rect class="vg__f" x="' + f(X(q.start)) + '" y="' + (y + 1) + '" width="' + f(Math.max(2, X(q.end + 1) - X(q.start))) + '" height="16"/>'; });
+  g += '<text class="vc__t" x="' + L + '" y="' + (H - 6) + '">' + fmtD(dateOf(ch, 0)) + '</text><text class="vc__t" x="' + (W - 10) + '" y="' + (H - 6) + '" text-anchor="end">' + fmtD(dateOf(ch, n - 1)) + '</text>';
+  const rows = [['Tâche', 'Début prévu', 'Fin prévue', 'Fin projetée']].concat(sp.rows.map(r => { const q = fe && fe.map[r.t.id]; return [esc(r.t.nom), fmtD(dateOf(ch, r.start)), fmtD(dateOf(ch, r.end)), q ? fmtD(dateOf(ch, q.end)) : '<span class="muted">Non projetée</span>']; }));
+  const id = 'plan-' + ch.id, fig = '<figure class="vc" data-vis="' + id + '"><figcaption class="vc__h"><span class="vc__ti">Planning — tâches prévues' + (fe ? ' et fin projetée' : '') + '</span>' + btn('Agrandir', 'vis-big', { cls: 'btn--sm btn--quiet', data: 'data-id="' + id + '"' }) + '</figcaption><svg class="vc__svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Diagramme de Gantt du planning">' + g + '</svg><ul class="vc__lg"><li><span class="vc__sw vc__sw--bar" aria-hidden="true"></span>Prévu</li>' + (fe ? '<li><span class="vc__sw vc__sw--fc" aria-hidden="true"></span>Projeté (cadence observée)</li>' : '') + '<li class="mono muted">unité : jours ouvrés</li></ul><p class="vc__src mono">Source : Prévisionnel › Planning' + (fe ? ' ; cadences observées au Journal' : '') + '</p><details class="vc__data"><summary>Données du graphique</summary><table class="table vc__tb"><thead><tr>' + rows[0].map(h => '<th scope="col">' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.slice(1).map(r => '<tr><th scope="row">' + r[0] + '</th>' + r.slice(1).map(c => '<td class="mono">' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></details></figure>';
+  VIS_BIG[id] = { t: 'Planning', h: fig.replace(/<button[^>]*data-action="vis-big"[^>]*>[\s\S]*?<\/button>/, '') };
+  return fig + '<p class="vc__note muted">Chemin de fer (positions le long de l’ouvrage) : différé avec le modèle spatial (D4).</p>';
+}
+/* Risques : matrice des risques évalués (composant existant) ; les risques non évalués sont listés à part, jamais comptés à 0. */
+function visRisques(ch) {
+  const R = ch.risques.filter(r => rEtat(r) !== 'ecarte'), ev = R.filter(r => rCrit(r) != null), ne = R.filter(r => rCrit(r) == null), href = r => wsHref(ch, 'risques') + '/' + r.id;
+  if (!R.length) return visEmpty('Aucun risque identifié', 'Les risques se saisissent dans Préparation › Risques.', '<a class="btn btn--sm" href="' + wsHref(ch, 'risques') + '">Préparation › Risques ›</a>');
+  return '<div class="vrisk"><figure class="vc"><figcaption class="vc__h"><span class="vc__ti">Matrice gravité × probabilité — ' + ev.length + ' risque' + (ev.length > 1 ? 's' : '') + ' évalué' + (ev.length > 1 ? 's' : '') + '</span></figcaption>' + (ev.length ? riskMatrix(ev) : '<p class="muted">Aucun risque évalué.</p>') + '<p class="vc__src mono">Source : Préparation › Risques (gravité et probabilité de 1 à 4)</p></figure>' +
+    '<section class="vrisk__ne"><h2 class="vc__ti">Non évalués · ' + ne.length + '</h2>' + (ne.length ? '<ul class="plain">' + ne.map(r => '<li><a href="' + href(r) + '">' + esc(r.lib) + '</a> <span class="lvl lvl--na">Non évaluée</span></li>').join('') + '</ul>' : '<p class="muted">Tous les risques actifs sont évalués.</p>') + '</section></div>';
+}
+function pageVis() {
+  const ch = active(), R = ui.cur.R, k = R.vis;
+  let body;
+  if (k === 'production') body = visProduction(ch);
+  else if (k === 'planning') body = visPlanning(ch);
+  else if (k === 'risques') body = visRisques(ch);
+  else if (k === 'finances') body = visDiff('Budget, dépenses et approvisionnements', 'L’application ne contient pas encore de budget ni de dépenses (scénarios D2, fiche journalière D3). Aucune valeur financière n’est affichée.', '<a class="btn btn--sm" href="#/c/' + ch.id + '/previsionnel">Prévisionnel ›</a>');
+  else body = visDiff('Modèle spatial de l’ouvrage', 'Repères, désordres, accès et emprises positionnés le long de l’ouvrage relèvent du modèle spatial (D4). Aucune position n’est supposée ; ce qui est connu de l’ouvrage est dans Dossier › Ouvrage et installations.', '<a class="btn btn--sm" href="#/c/' + ch.id + '/dossier/ouvrage">Dossier › Ouvrage ›</a>');
+  return '<div class="vis vis--' + k + '">' + body + '</div>';
+}
+/* Graphiques intégrés (mêmes composants, mêmes données) : Aperçu et Exécution › Production. */
+WS_APVIS = ch => { const S = planned(ch) ? siteStats(ch) : null, x = S && S.per.find(p => p.st.J.length); if (!x) return '';
+  return '<section class="wpanel apb apb--vis" aria-labelledby="ap-v"><h2 id="ap-v">Production</h2>' + prodChart(ch, x.st, true) + '<p><a href="#/c/' + ch.id + '/visualisations/production">Voir dans Visualisations ›</a></p></section>'; };
+function pageProdExe() {
+  const ch = active();
+  return pageHead(esc(ch.code), 'Production', 'Réalisé et prévu cumulés par activité, à partir du Journal : les quantités se saisissent dans le Journal de chantier.', '<a class="btn btn--quiet" href="#/c/' + ch.id + '/execution/journal">Journal ›</a>') + '<div class="vis vis--production">' + visProduction(ch) + '</div>';
+}
+
 /* =====================================================================
    05a · V1.1 « Connaître » : actions, formulaires, saisie
    (fusionné dans ACT / FORMS par 05-main.js avant l'initialisation)
@@ -3321,7 +3768,7 @@ function submitTransmission(f, mode) {
 }
 
 const KACT = {
-  'quick-tr'() { openDrawer('tr'); }, 'cdt-panel'() { openDrawer('cdt'); }, 'drawer-close'() { closeDrawer(true); },
+  'quick-tr'() { openDrawer('tr'); }, spmenu(el) { const open = el.getAttribute('aria-expanded') !== 'true'; spMenu(open, open); }, 'cdt-panel'() { openDrawer('cdt'); }, 'vis-big'(el) { const v = VIS_BIG[el.dataset.id]; if (v) openDlg(esc(v.t), '<div class="vc--big">' + v.h + '</div>', 'dlg--wide'); }, 'cdt-reduce'() { const ch = active(), w = ch && (ui.work || {})[ch.id]; if (w && w !== location.hash) { ui.reopenCdt = true; location.hash = w; ui.editJ = null; render(); } openDrawer('cdt'); }, 'drawer-close'() { closeDrawer(true); },
   'k-filter'(el) { setPath(el.dataset.k, el.dataset.v); rerender('[data-action=k-filter][data-k="' + el.dataset.k + '"][data-v="' + el.dataset.v + '"]'); },
   'k-analyse'(el) { startAnalysis(el.dataset.ids.split(',').filter(Boolean)); },
   'k-analyse-sel'() { const ids = Object.keys(ui.kf.sel).filter(k => ui.kf.sel[k]); if (!ids.length) return toast('Sélectionnez d’abord au moins une transmission.'); ui.kf.sel = {}; startAnalysis(ids); },
@@ -3359,6 +3806,8 @@ const KACT = {
   'k-suj-edit'(el) { const s = kGet('suj', el.dataset.id); openDlg('Renommer le sujet', dlgForm('k-suj-edit', inputField('se-t', 'titre', 'Titre', s.titre, { req: true }) + textArea('se-d', 'description', 'Description', s.description || '', { rows: 2 }), 'Enregistrer', '<input type="hidden" name="id" value="' + s.id + '">')); },
   'k-suj-merge'(el) { const s = kGet('suj', el.dataset.id), O = sujetsActifs(kCh().id).filter(x => x.id !== s.id); if (!O.length) return toast('Aucun autre sujet avec lequel fusionner.'); openDlg('Fusionner « ' + esc(s.titre) + ' »', '<p class="muted">Tous les liens passent au sujet choisi, sans doublon. Les identifiants et l’historique sont conservés ; « ' + esc(s.titre) + ' » est archivé comme fusionné.</p>' + dlgForm('k-suj-merge', selectField('sm-t', 'into', 'Fusionner dans', O.map(x => [x.id, x.titre]), O[0].id), 'Fusionner', '<input type="hidden" name="id" value="' + s.id + '">')); },
   'k-suj-archive'(el) { const s = kGet('suj', el.dataset.id); openDlg('Archiver le sujet', '<p>« ' + esc(s.titre) + ' » quitte la liste, mais ses liens et son historique restent consultables.</p>' + dlgForm('k-suj-archive', '', 'Archiver', '<input type="hidden" name="id" value="' + s.id + '">')); },
+  /* Mission 2.2 : replier ou déplier tous les groupes de l'écran ; l'état est mémorisé pour la session (aucune donnée écrite). */
+  'grp-all'(el) { const v = el.dataset.v === '1'; if (!ui.grp) ui.grp = {}; document.querySelectorAll('#main details[data-grp]').forEach(d => { d.open = v; ui.grp[d.dataset.grp] = v; }); },
   'k-suj-tab'(el) { ui.kf.suj.tab[el.dataset.id] = el.dataset.v; rerender('[data-action=k-suj-tab][data-v="' + el.dataset.v + '"]'); },
   'k-suj-bloq'(el) { const s = kGet('suj', el.dataset.id); if (!s) return; sujetSetBloquant(s.chantierId, s, s.bloquant !== true); kDone(s.bloquant ? 'Sujet marqué bloquant.' : 'Sujet marqué non bloquant.'); },
   'k-suj-reopen'(el) { const s = kGet('suj', el.dataset.id); if (!s) return; sujetReopen(s.chantierId, s); kDone('Sujet rouvert : il repasse « En étude ».'); },
@@ -3527,6 +3976,11 @@ function kChange(t) {
   if (k === 'k-tr-sel') { ui.kf.sel[t.dataset.id] = t.checked; rerender('[data-change=k-tr-sel][data-id="' + t.dataset.id + '"]'); return true; }
   if (k === 'k-prop-sel') { ui.kf.cdt.sel[t.dataset.id] = t.checked; rerender('[data-change=k-prop-sel][data-id="' + t.dataset.id + '"]'); return true; }
   if (k === 'k-suj-etat') { const s = kGet('suj', t.dataset.id); if (s && sujetSetEtat(s.chantierId, s, t.value)) kDone('État du sujet : ' + SU_ETAT[t.value] + '.'); return true; }
+  if (k === 'bib-etat') { const L = state.biblio[t.dataset.c], x = BIB_COLLS.indexOf(t.dataset.c) >= 0 && L ? L.find(e => String(e.id) === t.dataset.id) : null, v = BIB_ETAT[t.value] ? t.value : null; if (!x || (x.etat || null) === v) return true;
+    (x.etatLog || (x.etatLog = [])).push({ date: nowISO(), de: x.etat || null, vers: v }); x.etat = v; save(); rerender(); toast('État : ' + (v ? BIB_ETAT[v] : 'non renseigné') + '.'); /* toast() remplace ce message si l'écriture a échoué */ return true; }
+  if (k === 'k-suj-prio') { const s = kGet('suj', t.dataset.id); if (s && sujetSetPriorite(s.chantierId, s, t.value)) kDone('Priorité du sujet : ' + (s.priorite || 'non renseignée') + '.'); return true; }
+  if (k === 'k-suj-theme') { const s = kGet('suj', t.dataset.id); if (s && sujetSetTheme(s.chantierId, s, t.value)) kDone('Thème du sujet : ' + (s.theme || 'non renseigné') + '.'); return true; }
+  if (k === 'k-suj-grp') { ui.kf.suj.grp = t.value; rerender('[data-change=k-suj-grp]'); return true; }
   if (k === 'k-reg-f') { ui.kf.reg[t.dataset.k] = t.value; rerender(); return true; }
   if (k === 'k-act-f') { ui.kf.act[t.dataset.k] = t.value; rerender(); return true; }
   if (k === 'k-tr-orig') { ui.kf.trOrig = t.value; rerender('#tr-o'); return true; }
@@ -3542,7 +3996,7 @@ function kChange(t) {
    ===================================================================== */
 /* Trois espaces globaux (UX-V2.1). Accueil, Outils, Méthodes et Études sont redirigés (legacyTarget) ; leurs écrans restent servis par ces espaces. */
 const ROUTES = { chantiers: pageChantiers, atelier: (seg, q) => seg[1] ? pageOutils(seg, q) : pageOutils(seg, q) + atelierHist(), bibliotheque: (seg, q) => seg[1] === 'methodes' ? pageMethodes(seg.slice(1), q) : pageBiblio(seg, q) };
-const WS = { rex: pageRex, documents: pageDocuments, kreg: pageKreg, entree: pageEntree, nd: pageND, bilanpr: pageBilanPR, apercu: pageApercu, activites: pageActivites, journal: pageJournal, planning: pagePlanning, aujourdhui: pageAujourdhui, connaissance: pageConnaissance, sujets: pageSujets, actions: pageActions, risques: pageRisques, cdt: pageCdt, preparation: pagePreparation, registre: pageRegistre, calculs: pageCalculs, infos: pageInfos };
+const WS = { ouvrage: pageOuvrage, decisions: pageDecisions, vis: pageVis, prodexe: pageProdExe, rex: pageRex, documents: pageDocuments, kreg: pageKreg, entree: pageEntree, nd: pageND, bilanpr: pageBilanPR, apercu: pageApercu, activites: pageActivites, journal: pageJournal, planning: pagePlanning, aujourdhui: pageAujourdhui, connaissance: pageConnaissance, sujets: pageSujets, actions: pageActions, risques: pageRisques, cdt: pageCdt, preparation: pagePreparation, registre: pageRegistre, calculs: pageCalculs, infos: pageInfos };
 const TITLES = { chantiers: 'Mes chantiers', atelier: 'Atelier technique', bibliotheque: 'Bibliothèque' };
 const WS_TITLES = { apercu: 'Aperçu', activites: 'Activités', journal: 'Journal', planning: 'Planning', preparation: 'Préparation', registre: 'Registre', calculs: 'Calculs rattachés', infos: 'Informations' };
 const hashPart = () => location.hash.replace(/^#\/?/, '') || 'chantiers';
@@ -3564,6 +4018,8 @@ function legacyTarget(seg) {
   /* M2-8 : l'ancien onglet Connaissance › Documents est l'écran unique Dossier › Documents */
   if (seg[0] === 'c' && seg[1] && ((seg[2] === 'connaissance' && seg[3] === 'documents') || (seg[2] === 'dossier' && seg[3] === 'connaissances' && seg[4] === 'documents'))) return '#/c/' + seg[1] + '/dossier/documents';
   if (seg[0] === 'c' && seg[1] && !seg[2]) return '#/c/' + seg[1] + '/apercu';
+  /* Mission 2.2, C3 : rubriques déplacées (Méthodes et contraintes → Dossier › Ouvrage ; Historique → Bilan › Décisions) */
+  if (seg[0] === 'c' && seg[1] && seg[3] && MOVED_RUB[seg[2] + '/' + seg[3]]) return '#/c/' + seg[1] + '/' + MOVED_RUB[seg[2] + '/' + seg[3]] + (seg.length > 4 ? '/' + seg.slice(4).join('/') : '');
   return null;
 }
 /* Résout un espace/rubrique en écran existant ; renvoie null si l'adresse ne correspond à rien. */
@@ -3592,7 +4048,11 @@ function render(o) {
     const S = resolveSpace(seg); if (!S) { history.replaceState(null, '', '#/c/' + ch.id + '/apercu'); return render(o); }
     /* onglet interne présélectionné seulement à l'arrivée sur la rubrique : un clic d'onglet dans la page n'est pas annulé au rendu suivant */
     if (ui.lastHash !== location.hash && S.R) { if (S.R.prep) ui.tab.prep = S.R.prep; if (S.R.tab) ui.tab.chantier = S.R.tab; if (S.R.reg) { ui.fl.reg = S.R.reg; ui.fl.regAll = false; } }
-    ui.vseg = S.vseg; ui.cur = S; r = { name: 'c', ws: S.ws, id: ch.id, sec: 'chantiers', space: S.space, rub: S.rub, S: S.space ? S : null };
+    ui.vseg = S.vseg; ui.cur = S;
+    /* NAV-01 : mémoire de la dernière rubrique par espace, et de l'endroit de travail pour « Retour au travail » depuis Visualisations */
+    if (!ui.lastRub) ui.lastRub = {}; if (!ui.work) ui.work = {};
+    if (S.space && S.rub) ui.lastRub[ch.id + '/' + S.space] = S.rub;
+    if (S.space !== 'visualisations' && S.ws !== 'cdt') ui.work[ch.id] = location.hash; /* CDT-01 : la page du second CDT n'est pas un lieu de travail (« Réduire » y ramène) */ r = { name: 'c', ws: S.ws, id: ch.id, sec: 'chantiers', space: S.space, rub: S.rub, S: S.space ? S : null };
   } else { if (!ROUTES[name]) { history.replaceState(null, '', '#/chantiers'); return render(o); } r = { name, sec: name }; }
   ui.lastHash = location.hash;
   if (name === 'atelier') { const q = qs().get('ch'); ui.ctx = q && chById(q) ? q : (seg[1] ? ui.ctx : null); }
@@ -3629,8 +4089,8 @@ function renderCheck(s) {
   let err = null; dryRun = true; state = JSON.parse(JSON.stringify(s));
   try {
     Object.keys(ROUTES).forEach(n => ROUTES[n]([n], new URLSearchParams()));
-    state.chantiers.forEach(c => { state.activeId = c.id; railCounts(c); siteStats(c); Object.keys(WS).filter(w => w !== 'entree' && w !== 'nd').forEach(w => WS[w]());
-      SPACES.forEach(sp => { ui.cur = { space: sp.k, sp, R: { k: '', entry: true } }; if (sp.rub.length > 1) { rubHead(c, ui.cur); WS.entree(); } sp.rub.forEach(r => { ui.cur = { space: sp.k, sp, R: r }; if (r.k) rubHead(c, ui.cur); if (r.nd) WS.nd(); }); }); });
+    state.chantiers.forEach(c => { state.activeId = c.id; railCounts(c); siteStats(c); Object.keys(WS).filter(w => w !== 'entree' && w !== 'nd' && w !== 'vis').forEach(w => WS[w]());
+      SPACES.forEach(sp => { ui.cur = { space: sp.k, sp, R: { k: '', entry: true } }; if (sp.rub.length > 1) { rubHead(c, ui.cur); WS.entree(); } sp.rub.forEach(r => { ui.cur = { space: sp.k, sp, R: r }; if (r.k) rubHead(c, ui.cur); if (r.nd) WS.nd(); if (r.ws === 'vis') WS.vis(); }); }); });
   } catch (e) { err = (e && e.message) || String(e); }
   state = prev; dryRun = false; Object.keys(u0).forEach(k => { ui[k] = u0[k]; });
   return err;
@@ -3672,7 +4132,8 @@ function submitJournal(f) {
   const id = v.id || (ch.journal.find(e => e.date === v.date && e.act === A.id) || {}).id || uid('j');
   ch.journal = ch.journal.filter(e => e.id !== id && !(e.date === v.date && e.act === A.id));
   ch.journal.push({ id, act: A.id, date: v.date, qty: v.qty, effectif: v.effectif, perdues: v.perdues, cause: v.perdues > 0 ? v.cause : '', prov: v.mesure ? 'mesure' : 'declare', note: v.note });
-  ui.editJ = null; state.draft = null; ui.act[ch.id] = A.id; if (ch.statut === 'preparation') ch.statut = 'en_cours'; save();
+  ui.editJ = null; state.draft = null; ui.act[ch.id] = A.id; if (ch.statut === 'preparation') ui.phaseSug = ch.id;
+  if (!save()) { rerender(); return toast('Journée non enregistrée : le stockage refuse l’écriture. Exporte tes données avant de fermer.', null, true); }
   const st = stats(ch, A);
   toast('Journée du ' + fmtD(v.date) + ' enregistrée' + (acts(ch).length > 1 ? ' (' + A.nom + ')' : '') + '. Cumul ' + nf(st.cum, st.cum % 1 ? 1 : 0) + ' ' + A.unite + ', écart ' + nfs(st.ecart, st.ecart % 1 ? 1 : 0) + ' ' + A.unite + '.');
   rerender();
@@ -3710,6 +4171,8 @@ const ACT = {
     const ok = save(); go(wsHref(ch, 'aujourdhui'));
     toast(ok ? '« ' + ch.code + ' » est maintenant un chantier en préparation (changement de phase, même dossier).' : 'Phase modifiée, mais non enregistrée : le stockage refuse l’écriture.', null, !ok);
   },
+  'phase-ask'(el) { const ch = active(); if (ch && STATUT[el.dataset.to]) dlgPhase(ch, el.dataset.to); },
+  'phase-later'() { ui.phaseSug = null; rerender(); toast('Phase inchangée. Tu peux la changer à tout moment depuis l’en-tête du chantier.'); },
   'j-eff-ok'(el) { const f = el.closest('form'); if (f) effConfirm(f.elements.effectif); },
   'nc-sug-apply'(el) { const p = $('#nc-p'); if (p && STATUT[el.dataset.k]) { p.value = el.dataset.k; try { p.focus(); } catch (e) { } } },
   'home-q'(el) { const i = $('#home-q'); if (!i) return; i.value = el.dataset.q; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); },
@@ -3869,6 +4332,12 @@ function closeBilan(ch) {
 }
 const FORMS = {
   journal: f => submitJournal(f),
+  'phase-set'(f) {
+    const ch = chById(f.elements.ch.value), to = f.elements.to.value; if (!ch || !STATUT[to]) return closeDlg(); if (ch.statut === to) return closeDlg();
+    const av0 = ch.statut; ch.statut = to; if (to === 'termine' && !ch.cloture) ch.cloture = closeBilan(ch); kHist(ch.id, 'phase', 'ch', ch.id, av0, to);
+    const ok = save(); closeDlg(); if (ok) ui.phaseSug = null; rerender('#ch-phase');
+    toast(ok ? 'Phase : ' + STATUT[to] + ' (changement enregistré dans l’historique). Tous les espaces restent accessibles.' : 'Phase modifiée, mais non enregistrée : le stockage refuse l’écriture.', null, !ok);
+  },
   'new-ch'(f) {
     const fd = new FormData(f), ph = fd.get('phase') || '', et = ph === 'etude', n = state.chantiers.length + 1;
     if (!STATUT[ph]) { const p = f.elements.phase; if (p) try { p.focus(); } catch (e) { } return toast('Choisis la phase du dossier (Étude, Préparation, Exécution ou Clôture) : elle n’est jamais déduite automatiquement.'); }
@@ -3930,8 +4399,8 @@ const FORMS = {
   capitalise(f) {
     const ch = active(), fd = new FormData(f), t = (fd.get('texte') || '').trim(), B = state.biblio, prov = ch.statut === 'termine' ? '' : ' (provisoire)', sel = fd.getAll('rend');
     if (!t && !sel.length) return toast('Rien n’a été coché : rien n’est versé à la Bibliothèque.');
-    if (t) B.ens.unshift({ id: uid('e'), texte: t, source: ch.nom, chId: ch.id, date: TODAY, validee: TODAY });
-    acts(ch).filter(a => sel.indexOf(a.id) >= 0).forEach(a => { const st = stats(ch, a); if (st.rho > 0) { const src = ch.nom + prov, ex = B.rend.find(r => (r.chId === ch.id || r.source.indexOf(ch.nom) === 0) && r.fam === a.famille && r.unite === a.unite + '/pers·h'); const o = { tache: a.nom, fam: a.famille, valeur: +st.rho.toFixed(3), unite: a.unite + '/pers·h', source: src, n: st.J.length, chId: ch.id, validee: TODAY }; if (ex) Object.assign(ex, o); else B.rend.push(Object.assign({ id: uid('r') }, o)); } });
+    if (t) B.ens.unshift({ id: uid('e'), texte: t, source: ch.nom, chId: ch.id, date: TODAY, validee: TODAY, etat: 'retenue' });
+    acts(ch).filter(a => sel.indexOf(a.id) >= 0).forEach(a => { const st = stats(ch, a); if (st.rho > 0) { const src = ch.nom + prov, ex = B.rend.find(r => (r.chId === ch.id || r.source.indexOf(ch.nom) === 0) && r.fam === a.famille && r.unite === a.unite + '/pers·h'); const o = { tache: a.nom, fam: a.famille, valeur: +st.rho.toFixed(3), unite: a.unite + '/pers·h', source: src, n: st.J.length, chId: ch.id, validee: TODAY, etat: 'retenue' }; if (ex) Object.assign(ex, o); else B.rend.push(Object.assign({ id: uid('r') }, o)); } });
     const ok = save(); closeDlg(); rerender();
     toast(ok ? 'Validé et versé à la Bibliothèque.' : 'Capitalisation non enregistrée : le stockage refuse l’écriture.', ok ? { label: 'Voir', fn: () => { ui.tab.biblio = 'rend'; go('#/bibliotheque'); } } : null, !ok);
   },
@@ -3939,7 +4408,7 @@ const FORMS = {
   'new-reg'(f) { const fd = new FormData(f); addReg({ type: fd.get('type'), date: fd.get('date'), titre: (fd.get('titre') || '').trim(), fait: fd.get('fait') || '', justif: fd.get('justif') || '', attendu: fd.get('attendu') || '', prov: fd.get('type') === 'estimation' ? 'hypothese' : 'declare' }); save(); closeDlg(); rerender(); toast('Entrée consignée.'); },
   constate(f) { const fd = new FormData(f), r = regEntries().find(x => x.id === fd.get('id')), v = (fd.get('constate') || '').trim(); if (r && r.dec) { const av = r.dec.constate || ''; r.dec.constate = v; kHist(r.ch, 'constate', 'dec', r.dec.id, av, v); } else if (r) r.constate = v; save(); closeDlg(); rerender(); },
   livraison(f) { const fd = new FormData(f), ch = active(), a = ch.appros.find(x => x.id === fd.get('id')); if (a) a.liv += Math.max(0, num(fd.get('qty'), 0)); save(); closeDlg(); rerender(); toast('Livraison enregistrée.'); },
-  'add-ens'(f) { const fd = new FormData(f), t = (fd.get('texte') || '').trim(); if (!t) { toast('Écris d’abord l’enseignement.'); return; } state.biblio.ens.unshift({ id: uid('e'), texte: t, source: fd.get('source') || '—', date: TODAY }); save(); rerender(); toast('Enseignement ajouté.'); },
+  'add-ens'(f) { const fd = new FormData(f), t = (fd.get('texte') || '').trim(); if (!t) { toast('Écris d’abord l’enseignement.'); return; } state.biblio.ens.unshift({ id: uid('e'), texte: t, source: fd.get('source') || '—', date: TODAY, etat: 'brouillon' }); save(); rerender(); toast('Enseignement ajouté.'); },
   'doc-add'(f) { const fd = new FormData(f), ch = active(); ch.docs.push({ id: uid('d'), nom: (fd.get('nom') || '').trim(), type: fd.get('type'), classe: fd.get('classe'), statut: 'À lire' }); save(); closeDlg(); rerender(); },
   'quant-add'(f) { const fd = new FormData(f), ch = active(); ch.quant.push({ id: uid('q'), lib: (fd.get('lib') || '').trim(), qty: num(fd.get('qty')), unit: fd.get('unit') || '', prov: fd.get('prov'), source: 'Saisie manuelle', act: fd.get('act') || null }); save(); closeDlg(); rerender(); },
   'moyen-add'(f) { const fd = new FormData(f), ch = active(); ch.moyens.push({ id: uid('m'), lib: (fd.get('lib') || '').trim(), q: num(fd.get('q'), 1), u: fd.get('u') || 'u', source: 'Saisie manuelle', act: fd.get('act') || null }); save(); closeDlg(); rerender(); },
@@ -3971,6 +4440,7 @@ const FORMS = {
 document.addEventListener('click', e => {
   saveFail = false; const pa = e.target.closest('[data-prep]'); if (pa) ui.tab.prep = PREP_TAB[pa.dataset.prep] || 'documents';
   if (e.target === $('#dlg')) { closeDlg(); return; }
+  if ($('#spmenu') && !$('#spmenu').hidden && !e.target.closest('.spsel')) spMenu(false); /* clic hors du menu des espaces : il se referme */
   const el = e.target.closest('[data-action]'); if (!el) return;
   const f = ACT[el.dataset.action]; if (f) { if (el.tagName === 'A' && el.dataset.action !== 'dlg-close') e.preventDefault(); f(el, e); }
 });
@@ -3996,9 +4466,8 @@ document.addEventListener('change', e => {
   saveFail = false; const t = e.target; if (kChange(t)) return; const k = t.dataset && t.dataset.change; if (t.closest('[data-form=journal]')) liveJournal(t.closest('form'));
   if (!k) return; const ch = active();
   if (k === 'ch-phase') {
-    if (!ch || !STATUT[t.value] || ch.statut === t.value) return; const av0 = ch.statut; ch.statut = t.value; if (ch.statut === 'termine' && !ch.cloture) ch.cloture = closeBilan(ch);
-    kHist(ch.id, 'phase', 'ch', ch.id, av0, ch.statut); const ok = save(); rerender('#ch-phase');
-    return toast(ok ? 'Phase : ' + STATUT[ch.statut] + '. Les six espaces restent accessibles ; l’Aperçu met en avant ce qui compte pour cette phase.' : 'Phase modifiée, mais non enregistrée : le stockage refuse l’écriture.', null, !ok);
+    /* Mission 2.2, lot 0 : le sélecteur ne change rien seul ; il ouvre une confirmation, puis revient à la phase réelle tant qu'elle n'est pas confirmée. */
+    if (!ch || !STATUT[t.value] || ch.statut === t.value) return; const to = t.value; t.value = ch.statut; return dlgPhase(ch, to);
   }
   if (k === 'tool-lib') { const r = state.biblio.rend.find(x => x.id === t.value), T = curTool(); if (r && T) { const S = ui.tools[T.id]; S.v[t.dataset.k] = r.valeur; S.p[t.dataset.k] = 'enseignement'; rerender('#tp-' + t.dataset.k); } }
   else if (k === 'tool-ch') { const T = curTool(); if (T) { toolAttach(T, t.value); rerender('#tool-ch'); } }
@@ -4012,13 +4481,22 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && $('#drawer') && !$('#drawer').hidden) { e.preventDefault(); closeDrawer(true); return; }
+  /* NAV-01 : menu des espaces au clavier (flèches, Début, Fin ; Échap le referme et rend le focus au sélecteur) */
+  const mo = $('#spmenu');
+  if (mo && !mo.hidden && mo.contains(e.target)) {
+    const L = $$('a', mo), i = L.indexOf(e.target);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); L[(i + (e.key === 'ArrowDown' ? 1 : L.length - 1)) % L.length].focus(); return; }
+    if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); L[e.key === 'Home' ? 0 : L.length - 1].focus(); return; }
+  }
+  if (e.key === 'Escape' && mo && !mo.hidden) { e.preventDefault(); spMenu(false); $('#wsbar .spsel__b').focus(); return; }
   const t = e.target, typing = t.matches && t.matches('input,textarea,select');
   if ((e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); openPalette(); return; }
   if (t.matches && t.matches('[role=tab]') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const tabs = $$('[role=tab]', t.parentNode), i = tabs.indexOf(t), n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.click(); }
   if (t.id === 'pal-q') { const L = $$('.pal__i'); if (e.key === 'Enter' && L[0]) { e.preventDefault(); L[0].click(); } else if (e.key === 'ArrowDown' && L[0]) { e.preventDefault(); L[0].focus(); } }
   else if (t.classList && t.classList.contains('pal__i')) { const L = $$('.pal__i'), i = L.indexOf(t); if (e.key === 'ArrowDown' && L[i + 1]) { e.preventDefault(); L[i + 1].focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); (L[i - 1] || $('#pal-q')).focus(); } }
 });
-window.addEventListener('hashchange', () => { ui.editJ = null; closeDrawer(); render(); });
+document.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.grp) { if (!ui.grp) ui.grp = {}; ui.grp[d.dataset.grp] = d.open; } }, true);
+window.addEventListener('hashchange', () => { if (ui.reopenCdt) { ui.reopenCdt = false; return; } ui.editJ = null; closeDrawer(); render(); });
 window.addEventListener('online', updateNet); window.addEventListener('offline', updateNet);
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (rawSegs()[0] === 'c' && ui.tab.chantier === 'lecture') rerender(); }, 200); });
 $('#imp').addEventListener('change', e => {
