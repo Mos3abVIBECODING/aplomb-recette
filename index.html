@@ -1037,6 +1037,9 @@ let state, memOnly = false;
    saveFail : la dernière écriture a échoué (remis à zéro au début de chaque action utilisateur, voir 05-main). */
 let readOnly = null, saveFail = false;
 let dryRun = false; /* contrôle d'affichage en cours (renderCheck) : aucune écriture */
+/* migGuard : la copie de sécurité préalable à une migration n'a pas pu être écrite et relue. Les données migrées sont affichées,
+   mais rien n'est écrit sous la clé principale tant que la copie n'existe pas : l'original n'est jamais remplacé sans copie (réception A02). */
+let migGuard = null;
 const VERSION = 6; /* v4 : les décisions du registre historique ont pour source unique state.k.dec (arbitrage 3) ; v5 : état, blocage et clôture des sujets (M2-7, arbitrage A3) ; v6 : états de la Bibliothèque (Mission 2.2, D7) */
 /* v1 → v2 : un chantier portait une seule production ; il porte désormais des activités. */
 function migrate(s) {
@@ -1091,23 +1094,34 @@ function ensureK(s) {
 /* Une sauvegarde illisible n'est jamais écrasée : copie datée, démarrage à vide en lecture seule. */
 function load() {
   if (demoMode()) { let d = null; try { d = migrate(JSON.parse(localStorage.getItem(DEMO_KEY))); } catch (e) { d = null; } return d && d.biblio && !validateState(d).length ? d : seed(); }
-  let raw = null;
+  let raw = null; migGuard = null;
   try { raw = localStorage.getItem(KEY); } catch (e) { memOnly = true; return emptyState(); }
   if (!raw) return emptyState(); /* premier lancement : environnement vide, la démonstration est proposée, jamais imposée */
   let s = null, v0 = null; try { const p = JSON.parse(raw); v0 = p && p.v; s = migrate(p); } catch (e) { s = null; }
   if (s && s.biblio && !validateState(s).length) {
     /* migration : l'original est d'abord copié (une fois par version d'origine) ; il n'est jamais écrasé */
-    if (v0 !== VERSION) { try { if (localStorage.getItem(KEY + '.backup-v' + v0) == null) localStorage.setItem(KEY + '.backup-v' + v0, raw); } catch (e) { memOnly = true; } }
+    if (v0 !== VERSION && !backupBeforeMigration(v0, raw)) migGuard = { from: v0, raw };
     return s;
   }
   readOnly = { key: KEY + '.corrupt-' + new Date().toISOString().replace(/[:.]/g, '-'), copied: false, raw };
   try { localStorage.setItem(readOnly.key, raw); readOnly.copied = true; } catch (e) { /* la clé d'origine reste intacte de toute façon */ }
   return emptyState();
 }
+/* Copie de l'original avant migration, sous « .backup-v<version d'origine> ». Une copie existante différente n'est jamais écrasée :
+   l'original est alors copié sous une clé datée. La copie n'est tenue pour faite qu'après relecture identique. */
+function backupBeforeMigration(v0, raw) {
+  const base = KEY + '.backup-v' + v0;
+  try {
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(base) === 0 && localStorage.getItem(k) === raw) return true; }
+    const k = localStorage.getItem(base) == null ? base : base + '-' + new Date().toISOString().replace(/[:.]/g, '-');
+    localStorage.setItem(k, raw);
+    return localStorage.getItem(k) === raw;
+  } catch (e) { return false; }
+}
 function save() {
   if (dryRun) return true;
   const dm = demoMode();
-  if (readOnly && !dm) saveFail = true;
+  if ((readOnly || migGuard) && !dm) saveFail = true;
   else { try { localStorage.setItem(dm ? DEMO_KEY : KEY, JSON.stringify(state)); memOnly = false; saveFail = false; } catch (e) { memOnly = true; saveFail = true; } }
   if (typeof updateNet === 'function') updateNet();
   return !saveFail;
@@ -1777,6 +1791,7 @@ function updateNet() {
   if (readOnly) { o.innerHTML = '<span>Sauvegarde locale illisible : elle est conservée intacte' + (readOnly.copied ? ' (copie « ' + esc(readOnly.key) + ' »)' : '') + '. Rien n’est enregistré tant que vous n’avez pas choisi.</span> ' + b('ro-export', 'Exporter le contenu brut') + b('import-data', 'Importer une sauvegarde') + (hasBackup() ? b('backup-restore', 'Restaurer la copie de sécurité') : '') + b('empty-data', 'Repartir à vide'); o.classList.add('offline--err'); o.hidden = false; return; }
   if (demoMode()) { o.innerHTML = '<span>Démonstration — données fictives, enregistrées à part : vos données réelles ne sont ni lues ni modifiées.' + (memOnly ? ' Non enregistré : le stockage du navigateur est plein ou indisponible.' : '') + '</span> ' + b('demo-exit', 'Quitter la démonstration'); o.classList.remove('offline--err'); o.classList.add('offline--demo'); o.hidden = false; return; }
   o.classList.remove('offline--demo');
+  if (migGuard) { o.innerHTML = '<span>Mise à jour des données suspendue : la copie de sécurité de vos données d’origine (version ' + esc(String(migGuard.from)) + ') n’a pas pu être enregistrée (stockage plein ou indisponible). Vos données d’origine restent intactes ; aucune modification n’est enregistrée tant que la copie n’existe pas. Libérez de l’espace, puis réessayez.</span> ' + b('mig-retry', 'Réessayer la copie') + b('mig-export', 'Exporter l’original') + b('export-data', 'Exporter l’état affiché'); o.classList.add('offline--err'); o.hidden = false; return; }
   if (memOnly) { o.innerHTML = '<span>Non enregistré : le stockage du navigateur est plein ou indisponible. Les dernières modifications seront perdues à la fermeture.</span> ' + b('export-data', 'Exporter maintenant'); o.classList.add('offline--err'); o.hidden = false; return; }
   o.classList.remove('offline--err'); o.textContent = 'Hors ligne : les saisies restent enregistrées sur cet appareil.'; o.hidden = navigator.onLine;
 }
@@ -1793,7 +1808,7 @@ function closeDlg() { const d = $('#dlg'); try { d.close(); } catch (e) { d.remo
 /* Le message est toujours échappé. Si une écriture a échoué pendant l'action en cours, aucun succès n'est annoncé :
    le message est remplacé par l'échec, sauf si l'appelant signale qu'il affiche déjà l'échec (keep). */
 function toast(msg, act, keep) {
-  if (saveFail && !keep) { msg = 'Non enregistré : le stockage du navigateur est plein ou indisponible. La modification reste affichée mais sera perdue à la fermeture.'; act = { label: 'Exporter', fn: () => ACT['export-data']() }; }
+  if (saveFail && !keep) { msg = migGuard && !demoMode() ? 'Non enregistré : la copie de sécurité de vos données d’origine n’existe pas encore (bandeau en haut de page). Vos données d’origine restent intactes ; la modification reste affichée mais sera perdue à la fermeture.' : 'Non enregistré : le stockage du navigateur est plein ou indisponible. La modification reste affichée mais sera perdue à la fermeture.'; act = { label: 'Exporter', fn: () => ACT['export-data']() }; }
   const t = $('#toast'); ui.toastFn = act ? act.fn : null;
   t.innerHTML = '<span>' + esc(msg) + '</span>' + (act ? '<button type="button" data-action="toast-act">' + esc(act.label) + '</button>' : '');
   t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), saveFail ? 12000 : act ? 7000 : 3800);
@@ -3660,32 +3675,38 @@ const visDiff = (t, why, link) => '<section class="wpanel vdiff"><p class="nd-ta
 /* Graphique en lignes. o = { id, title, unit, xN (nombre de pas), xLab: [[i, texte]], yMax, series: [{ l, cls, pts: [[i, v]] }], src, rows: [en-têtes, ...lignes], compact } */
 function vChart(o) {
   const W = o.compact ? 520 : 960, H = o.compact ? 170 : 260, L = 46, R = 12, T = 10, Bm = 26, iw = W - L - R, ih = H - T - Bm;
-  const X = i => L + (o.xN > 0 ? i / o.xN : 0) * iw, Y = v => T + ih - (o.yMax > 0 ? Math.min(1, v / o.yMax) : 0) * ih, f = n => Math.round(n * 10) / 10;
+  /* l'échelle couvre toutes les valeurs tracées (réception A01) : rien n'est plafonné ni ramené au bord du cadre */
+  const P = [].concat(...o.series.map(s => s.pts)), x0 = Math.min(0, ...P.map(p => p[0])), x1 = Math.max(x0 + 1, o.xN || 0, ...P.map(p => p[0]));
+  const yMax = Math.max(o.yMax > 0 ? o.yMax : 0, ...P.map(p => p[1])) || 1;
+  const X = i => L + (i - x0) / (x1 - x0) * iw, Y = v => T + ih - v / yMax * ih, f = n => Math.round(n * 10) / 10;
   let g = '<line class="vc__ax" x1="' + L + '" y1="' + (T + ih) + '" x2="' + (W - R) + '" y2="' + (T + ih) + '"/>';
   [0, .5, 1].forEach(k => { const v = o.yMax * k, y = f(Y(v)); g += '<line class="vc__grid" x1="' + L + '" y1="' + y + '" x2="' + (W - R) + '" y2="' + y + '"/><text class="vc__t" x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + nf(v, v && v < 10 ? 1 : 0) + '</text>'; });
-  (o.xLab || []).forEach(x => { g += '<text class="vc__t" x="' + f(X(x[0])) + '" y="' + (H - 6) + '" text-anchor="' + (x[0] === 0 ? 'start' : x[0] >= o.xN ? 'end' : 'middle') + '">' + esc(x[1]) + '</text>'; });
+  (o.xLab || []).forEach(x => { g += '<text class="vc__t" x="' + f(X(x[0])) + '" y="' + (H - 6) + '" text-anchor="' + (x[0] <= x0 ? 'start' : x[0] >= x1 ? 'end' : 'middle') + '">' + esc(x[1]) + '</text>'; });
   o.series.forEach(s => { if (!s.pts.length) return; g += '<polyline class="vc__l vc__l--' + s.cls + '" points="' + s.pts.map(p => f(X(p[0])) + ',' + f(Y(p[1]))).join(' ') + '"/>'; if (s.pts.length === 1) g += '<circle class="vc__d vc__d--' + s.cls + '" cx="' + f(X(s.pts[0][0])) + '" cy="' + f(Y(s.pts[0][1])) + '" r="3"/>'; });
   const legend = '<ul class="vc__lg">' + o.series.map(s => '<li><span class="vc__sw vc__sw--' + s.cls + '" aria-hidden="true"></span>' + esc(s.l) + '</li>').join('') + '<li class="mono muted">unité : ' + esc(o.unit) + '</li></ul>';
   const table = o.rows ? '<details class="vc__data"><summary>Données du graphique</summary><table class="table vc__tb"><thead><tr>' + o.rows[0].map(h => '<th scope="col">' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + o.rows.slice(1).map(r => '<tr>' + r.map((c, i) => i ? '<td class="mono">' + c + '</td>' : '<th scope="row">' + c + '</th>').join('') + '</tr>').join('') + '</tbody></table></details>' : '';
-  const fig = '<figure class="vc' + (o.compact ? ' vc--c' : '') + '" data-vis="' + esc(o.id) + '"><figcaption class="vc__h"><span class="vc__ti">' + esc(o.title) + '</span>' + btn('Agrandir', 'vis-big', { cls: 'btn--sm btn--quiet', data: 'data-id="' + esc(o.id) + '"' }) + '</figcaption><svg class="vc__svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.title + ' (' + o.unit + ')') + '">' + g + '</svg>' + legend + '<p class="vc__src mono">Source : ' + o.src + '</p>' + table + '</figure>';
+  const fig = '<figure class="vc' + (o.compact ? ' vc--c' : '') + '" data-vis="' + esc(o.id) + '"><figcaption class="vc__h"><span class="vc__ti">' + esc(o.title) + '</span>' + btn('Agrandir', 'vis-big', { cls: 'btn--sm btn--quiet', data: 'data-id="' + esc(o.id) + '"' }) + '</figcaption><svg class="vc__svg" viewBox="0 0 ' + W + ' ' + H + '" data-x-min="' + x0 + '" data-x-max="' + x1 + '" data-y-max="' + yMax + '" role="img" aria-label="' + esc(o.title + ' (' + o.unit + ')') + '">' + g + '</svg>' + legend + '<p class="vc__src mono">Source : ' + o.src + '</p>' + table + '</figure>';
   VIS_BIG[o.id] = { t: o.title, h: fig.replace(' vc--c', '').replace(/<button[^>]*data-action="vis-big"[^>]*>[\s\S]*?<\/button>/, '') };
   return fig;
 }
 
-/* Production d'une activité : réalisé cumulé (Journal) et prévu cumulé (cadence prévisionnelle × jours ouvrés, plafonné à la quantité). */
+/* Production d'une activité : réalisé cumulé (Journal) et prévu cumulé (cadence prévisionnelle × jours ouvrés, plafonné à la quantité).
+   Abscisse : jours ouvrés depuis le début prévu de l'activité, négatifs pour une journée saisie avant ce début (jamais ramenée au début). */
 function prodSeries(ch, st) {
-  const a = st.act, J = st.J, dPlan = workIndex(st.startKey, st.endPlan), xEnd = Math.max(dPlan, J.length ? workIndex(st.startKey, J[J.length - 1].date) : 0);
-  let c = 0; const real = J.map(e => { c += e.qty; return [Math.max(0, workIndex(st.startKey, e.date)), c]; });
-  /* même convention que stats() : prévu cumulé en fin de jour ouvré i = min(quantité, (i + 1) × cadence prévisionnelle) */
-  const cad = a.cadencePrev, planAt = i => Math.min(st.total, (i + 1) * cad);
-  const plan = [[0, planAt(0)], [dPlan, planAt(dPlan)]]; if (xEnd > dPlan) plan.push([xEnd, st.total]);
-  return { real, plan, xEnd, planAt };
+  const a = st.act, J = st.J, dPlan = workIndex(st.startKey, st.endPlan);
+  let c = 0; const real = J.map(e => { c += e.qty; return [diffWork(st.startKey, e.date), c]; });
+  const xFirst = Math.min(0, ...real.map(p => p[0])), xEnd = Math.max(dPlan, ...real.map(p => p[0]));
+  /* même convention que stats() : prévu cumulé en fin de jour ouvré i = min(quantité, (i + 1) × cadence prévisionnelle), nul avant le début prévu */
+  const cad = a.cadencePrev, planAt = i => i < 0 ? 0 : Math.min(st.total, (i + 1) * cad);
+  /* un point par jour ouvré : la courbe tracée est exactement le prévu du tableau, sans interpolation entre le début et la fin */
+  const plan = xFirst < 0 ? [[xFirst, 0], [-1, 0]] : []; for (let i = 0; i <= xEnd; i++) plan.push([i, planAt(i)]);
+  return { real, plan, xFirst, xEnd, planAt };
 }
 function prodChart(ch, st, compact) {
   const a = st.act, s = prodSeries(ch, st), u = a.unite || 'u';
   const rows = [['Date', 'Réalisé cumulé (' + u + ')', 'Prévu cumulé (' + u + ')']].concat(st.J.map((e, i) => [fmtD(e.date), nf(s.real[i][1], 1), nf(s.planAt(s.real[i][0]), 1)]));
-  return vChart({ id: 'prod-' + ch.id + '-' + a.id, compact, title: a.nom + ' — réalisé et prévu cumulés', unit: u, xN: Math.max(1, s.xEnd), yMax: st.total || Math.max(1, st.cum),
-    xLab: [[0, fmtD(st.startKey)], [workIndex(st.startKey, st.endPlan), 'fin prévue de l’activité ' + fmtD(st.endPlan)]],
+  return vChart({ id: 'prod-' + ch.id + '-' + a.id, compact, title: a.nom + ' — réalisé et prévu cumulés', unit: u, xN: Math.max(1, s.xEnd), yMax: Math.max(st.total || 0, st.cum),
+    xLab: (s.xFirst < 0 && !compact ? [[s.xFirst, fmtD(st.J[0].date)]] : []).concat([[0, (s.xFirst < 0 && !compact ? 'début prévu ' : '') + fmtD(st.startKey)], [workIndex(st.startKey, st.endPlan), 'fin prévue de l’activité ' + fmtD(st.endPlan)]]),
     series: [{ l: 'Réalisé cumulé', cls: 'real', pts: s.real }, { l: 'Prévu cumulé', cls: 'plan', pts: s.plan }],
     src: 'Journal de chantier (' + st.J.length + ' journée' + (st.J.length > 1 ? 's' : '') + ') ; prévisionnel : ' + nf(st.total, 0) + ' ' + esc(u) + ' à ' + nf(a.cadencePrev, 1) + ' ' + esc(u) + '/j', rows });
 }
@@ -4282,6 +4303,13 @@ const ACT = {
   },
   'ch-archive'() { const ch = active(); if (!ch) return; ch.archivedAt = nowISO(); save(); go(isEtude(ch) ? '#/chantiers' : '#/chantiers'); toast('Dossier « ' + ch.code + ' » archivé : rien n’est supprimé. Il reste restaurable depuis la liste.'); },
   'ch-restore'(el) { const ch = chById(el.dataset.id); if (!ch) return; ch.archivedAt = null; save(); rerender(); toast('Dossier « ' + ch.code + ' » restauré.'); },
+  'mig-retry'() {
+    if (!migGuard) return;
+    if (!backupBeforeMigration(migGuard.from, migGuard.raw)) { updateNet(); return toast('La copie de sécurité n’a toujours pas pu être enregistrée : rien n’a été écrit, vos données d’origine restent intactes. Libérez de l’espace ou exportez l’original.', null, true); }
+    migGuard = null; const ok = save(); updateNet();
+    toast(ok ? 'Copie de sécurité enregistrée. Vos données sont de nouveau enregistrées sur cet appareil.' : 'Copie de sécurité enregistrée, mais l’enregistrement des données a échoué : le stockage refuse l’écriture.', null, !ok);
+  },
+  'mig-export'() { if (!migGuard) return; const b = new Blob([migGuard.raw], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'aplomb-original-v' + migGuard.from + '-' + TODAY + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },
   'ro-export'() { if (!readOnly) return; const b = new Blob([readOnly.raw], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'aplomb-illisible-' + TODAY + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },
   'empty-data'() { if (demoMode()) return toast(DEMO_BLOCK); openDlg('Repartir à vide', '<p>Tous les dossiers, le registre et la bibliothèque (sauf les fiches méthodes) seront supprimés. Tu pars d’une page blanche. Exporte d’abord si tu veux garder une copie.</p>' + (readOnly ? '<p class="muted">La sauvegarde illisible ' + (readOnly.copied ? 'reste conservée sous « ' + esc(readOnly.key) + ' ».' : 'n’a pas pu être copiée : exporte d’abord son contenu brut, sinon elle sera remplacée.') + '</p>' : '') + dlgForm('empty', '', 'Repartir à vide')); },
   /* La démonstration ne remplace plus jamais les données réelles : hors démonstration, l'ancienne action ouvre la démonstration isolée. */
